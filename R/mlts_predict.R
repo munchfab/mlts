@@ -113,6 +113,7 @@
 #'   \code{\link{mlts_posterior_sample}}.
 #' @export
 
+#TODO namen der se und so anpassen zu resid_se
 mlts_predict <- function(fit_obj, ts, summary = TRUE, se = TRUE, ci = TRUE, ci_level = 0.95, output = "data.frame"){
   std <- fit_obj$standata
 
