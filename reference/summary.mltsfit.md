@@ -173,7 +173,7 @@ summary(fit)
 #>    phi(1)_22.ln.sigma2_2 -0.042 0.254 -0.516  0.425 1.009      213      164
 #>  ln.sigma2_1.ln.sigma2_2 -0.111 0.289 -0.617  0.522 1.005      230      350
 #> 
-#> Samples were drawn using NUTS on Tue Dec  1 11:57:36 2026.
+#> Samples were drawn using NUTS on Tue Dec  1 12:13:24 2026.
 #> For each parameter, Bulk_ESS and Tail_ESS are measures of effective
 #> sample size, and Rhat is the potential scale reduction factor
 #> on split chains (at convergence, Rhat = 1).
