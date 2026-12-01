@@ -21,6 +21,8 @@ mlts_paths(
   cex_w = 1,
   cex_decomp = 1,
   cex_loads = 0.8,
+  cex_title = 1,
+  title_labs = c("Decomposition", "Within-Level", "Between-Level"),
   b_style = "h",
   w_y_offset = 0,
   decomp_F_y_offset = 4,
@@ -43,6 +45,8 @@ mlts_paths(
   y_fac_lab_sep = ",",
   remove_lag_lab = FALSE,
   adj_load_x = 1.25,
+  rdsem_resid_offset = c(0.5, -0.5),
+  w_x_offset = 0,
   ...
 )
 ```
@@ -114,8 +118,13 @@ mlts_paths(
 
 - cex_loads:
 
-  Numeric value specifying the scaling of text of loading parameters.
-  Defaults to 0.8.
+  Numeric value specifying the font size of section titles. Defaults to
+  0.8.
+
+- title_labs:
+
+  Character vector of section titles. Defaults to c("Decomposition",
+  "Within-Level", "Between-Level").
 
 - b_style:
 

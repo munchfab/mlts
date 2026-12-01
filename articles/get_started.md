@@ -71,16 +71,26 @@ ar1_model
     ## r_mu_1.phi(1)_11               r_mu_1.phi(1)_11                  RE Cor
     ## r_mu_1.ln.sigma2_1           r_mu_1.ln.sigma2_1                  RE Cor
     ## r_phi(1)_11.ln.sigma2_1 r_phi(1)_11.ln.sigma2_1                  RE Cor
-    ##                         isRandom prior_type prior_location prior_scale
-    ## mu_1                           1     normal              0        10.0
-    ## phi(1)_11                      1     normal              0         2.0
-    ## ln.sigma2_1                    1     normal              0        10.0
-    ## sigma_mu_1                     0     cauchy              0         2.5
-    ## sigma_phi(1)_11                0     cauchy              0         2.5
-    ## sigma_ln.sigma2_1              0     cauchy              0         2.5
-    ## r_mu_1.phi(1)_11               0        LKJ              1          NA
-    ## r_mu_1.ln.sigma2_1             0        LKJ              1          NA
-    ## r_phi(1)_11.ln.sigma2_1        0        LKJ              1          NA
+    ##                         isRandom Random_type prior_type prior_location
+    ## mu_1                           1         mvn     normal              0
+    ## phi(1)_11                      1         mvn     normal              0
+    ## ln.sigma2_1                    1         mvn     normal              0
+    ## sigma_mu_1                     0                 cauchy              0
+    ## sigma_phi(1)_11                0                 cauchy              0
+    ## sigma_ln.sigma2_1              0                 cauchy              0
+    ## r_mu_1.phi(1)_11               0                    LKJ              1
+    ## r_mu_1.ln.sigma2_1             0                    LKJ              1
+    ## r_phi(1)_11.ln.sigma2_1        0                    LKJ              1
+    ##                         prior_scale
+    ## mu_1                           10.0
+    ## phi(1)_11                       2.0
+    ## ln.sigma2_1                    10.0
+    ## sigma_mu_1                      2.5
+    ## sigma_phi(1)_11                 2.5
+    ## sigma_ln.sigma2_1               2.5
+    ## r_mu_1.phi(1)_11                 NA
+    ## r_mu_1.ln.sigma2_1               NA
+    ## r_phi(1)_11.ln.sigma2_1          NA
 
 When
 [`mlts_model()`](https://munchfab.github.io/mlts/reference/mlts_model.md)
@@ -204,8 +214,8 @@ summary(ar1_fit, digits = 2)
     ## Data: 2500 observations in 50 IDs
     ## Model convergence criteria: 
     ##   Maximum Potential Scale Reduction Factor (PSR; Rhat): 1.005 (should be < 1.01)
-    ##   Minimum Bulk ESS: 574 (should be > 200, 100 per chain) 
-    ##   Minimum Tail ESS: 864 (should be > 200, 100 per chain) 
+    ##   Minimum Bulk ESS: 709 (should be > 200, 100 per chain) 
+    ##   Minimum Tail ESS: 910 (should be > 200, 100 per chain) 
     ##   Number of divergent transitions: 0 (should be 0) 
     ## 
     ## Posterior Summary Statistics
@@ -220,12 +230,6 @@ summary(ar1_fit, digits = 2)
     ##         sigma_mu_1 0.60 0.07 0.48  0.75 1.00     3793     2800
     ##    sigma_phi(1)_11 0.13 0.03 0.07  0.20 1.01      709      910
     ##  sigma_ln.sigma2_1 0.23 0.04 0.15  0.32 1.00      934     1705
-    ## 
-    ## Random Effects Correlations:
-    ##                        Mean   SD  2.5% 97.5% Rhat Bulk_ESS Tail_ESS
-    ##         mu_1.phi(1)_11 0.01 0.20 -0.39  0.41    1     2094     2947
-    ##       mu_1.ln.sigma2_1 0.22 0.18 -0.16  0.55    1     2401     2345
-    ##  phi(1)_11.ln.sigma2_1 0.12 0.26 -0.41  0.61    1      821     1899
     ## 
     ## Samples were drawn using NUTS on Mon Dec  8 09:33:20 2025.
     ## For each parameter, Bulk_ESS and Tail_ESS are measures of effective

@@ -95,16 +95,26 @@ ar1_model1
 #> r_mu_1.phi(1)_11               r_mu_1.phi(1)_11                  RE Cor
 #> r_mu_1.ln.sigma2_1           r_mu_1.ln.sigma2_1                  RE Cor
 #> r_phi(1)_11.ln.sigma2_1 r_phi(1)_11.ln.sigma2_1                  RE Cor
-#>                         isRandom prior_type prior_location prior_scale
-#> mu_1                           1     normal              0        10.0
-#> phi(1)_11                      1     normal              0         2.0
-#> ln.sigma2_1                    1     normal              0        10.0
-#> sigma_mu_1                     0     cauchy              0         2.5
-#> sigma_phi(1)_11                0     cauchy              0         2.5
-#> sigma_ln.sigma2_1              0     cauchy              0         2.5
-#> r_mu_1.phi(1)_11               0        LKJ              1          NA
-#> r_mu_1.ln.sigma2_1             0        LKJ              1          NA
-#> r_phi(1)_11.ln.sigma2_1        0        LKJ              1          NA
+#>                         isRandom Random_type prior_type prior_location
+#> mu_1                           1         mvn     normal              0
+#> phi(1)_11                      1         mvn     normal              0
+#> ln.sigma2_1                    1         mvn     normal              0
+#> sigma_mu_1                     0                 cauchy              0
+#> sigma_phi(1)_11                0                 cauchy              0
+#> sigma_ln.sigma2_1              0                 cauchy              0
+#> r_mu_1.phi(1)_11               0                    LKJ              1
+#> r_mu_1.ln.sigma2_1             0                    LKJ              1
+#> r_phi(1)_11.ln.sigma2_1        0                    LKJ              1
+#>                         prior_scale
+#> mu_1                           10.0
+#> phi(1)_11                       2.0
+#> ln.sigma2_1                    10.0
+#> sigma_mu_1                      2.5
+#> sigma_phi(1)_11                 2.5
+#> sigma_ln.sigma2_1               2.5
+#> r_mu_1.phi(1)_11                 NA
+#> r_mu_1.ln.sigma2_1               NA
+#> r_phi(1)_11.ln.sigma2_1          NA
 ```
 
 For convenience, we can furthermore check the associated path model:
@@ -257,19 +267,32 @@ ar1_model2
 #> b_mu_1.ON.healthy               b_mu_1.ON.healthy       regression weight
 #> b_phi(1)_11.ON.healthy     b_phi(1)_11.ON.healthy       regression weight
 #> b_ln.sigma2_1.ON.healthy b_ln.sigma2_1.ON.healthy       regression weight
-#>                          isRandom prior_type prior_location prior_scale
-#> mu_1                            1     normal              0        10.0
-#> phi(1)_11                       1     normal              0         2.0
-#> ln.sigma2_1                     1     normal              0        10.0
-#> sigma_mu_1                      0     cauchy              0         2.5
-#> sigma_phi(1)_11                 0     cauchy              0         2.5
-#> sigma_ln.sigma2_1               0     cauchy              0         2.5
-#> r_mu_1.phi(1)_11                0        LKJ              1          NA
-#> r_mu_1.ln.sigma2_1              0        LKJ              1          NA
-#> r_phi(1)_11.ln.sigma2_1         0        LKJ              1          NA
-#> b_mu_1.ON.healthy               0     normal              0        10.0
-#> b_phi(1)_11.ON.healthy          0     normal              0        10.0
-#> b_ln.sigma2_1.ON.healthy        0     normal              0        10.0
+#>                          isRandom Random_type prior_type prior_location
+#> mu_1                            1         mvn     normal              0
+#> phi(1)_11                       1         mvn     normal              0
+#> ln.sigma2_1                     1         mvn     normal              0
+#> sigma_mu_1                      0                 cauchy              0
+#> sigma_phi(1)_11                 0                 cauchy              0
+#> sigma_ln.sigma2_1               0                 cauchy              0
+#> r_mu_1.phi(1)_11                0                    LKJ              1
+#> r_mu_1.ln.sigma2_1              0                    LKJ              1
+#> r_phi(1)_11.ln.sigma2_1         0                    LKJ              1
+#> b_mu_1.ON.healthy               0                 normal              0
+#> b_phi(1)_11.ON.healthy          0                 normal              0
+#> b_ln.sigma2_1.ON.healthy        0                 normal              0
+#>                          prior_scale
+#> mu_1                            10.0
+#> phi(1)_11                        2.0
+#> ln.sigma2_1                     10.0
+#> sigma_mu_1                       2.5
+#> sigma_phi(1)_11                  2.5
+#> sigma_ln.sigma2_1                2.5
+#> r_mu_1.phi(1)_11                  NA
+#> r_mu_1.ln.sigma2_1                NA
+#> r_phi(1)_11.ln.sigma2_1           NA
+#> b_mu_1.ON.healthy               10.0
+#> b_phi(1)_11.ON.healthy          10.0
+#> b_ln.sigma2_1.ON.healthy        10.0
 ```
 
 For convenience, we can plot the path model (note that only the

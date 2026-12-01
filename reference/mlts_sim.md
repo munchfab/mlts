@@ -149,11 +149,9 @@ fit <- mlts_fit(
 #>  Note that obtaining (standardized) estimates by cluster,
 #>     requires settting `monitor_person_pars = TRUE`. However, keeping the default option
 #>     (`monitor_person_pars = FALSE`) can improve sampling times.
-#> Warning: There were 3 divergent transitions after warmup. See
+#> Warning: There were 2 divergent transitions after warmup. See
 #> https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
 #> to find out why this is a problem and how to eliminate them.
-#> Warning: There were 1 chains where the estimated Bayesian Fraction of Missing Information was low. See
-#> https://mc-stan.org/misc/warnings.html#bfmi-low
 #> Warning: Examine the pairs() plot to diagnose sampling problems
 #> Warning: The largest R-hat is NA, indicating chains have not mixed.
 #> Running the chains for more iterations may help. See
@@ -167,35 +165,33 @@ fit <- mlts_fit(
 
 # inspect model with true values
 head(fit$pop.pars.summary)
-#>    Param_stan     Param      Model  Level         Type Param_Label isRandom
-#> 1 gammas[1,1]      mu_1 Structural Within Fixed effect       Trait        1
-#> 2 gammas[1,2]      mu_2 Structural Within Fixed effect       Trait        1
-#> 3 gammas[1,3] phi(1)_11 Structural Within Fixed effect     Dynamic        1
-#> 4 gammas[1,4] phi(1)_12 Structural Within Fixed effect     Dynamic        1
-#> 5 gammas[1,5] phi(1)_21 Structural Within Fixed effect     Dynamic        1
-#> 6 gammas[1,6] phi(1)_22 Structural Within Fixed effect     Dynamic        1
-#>   prior_type prior_location prior_scale group Par_no true.val   mean    sd
-#> 1     normal              0          10     1      1     0.80  0.709 0.107
-#> 2     normal              0          10     1      2     0.30  0.479 0.219
-#> 3     normal              0           2     1      3     0.15  0.185 0.037
-#> 4     normal              0           2     1      4    -0.20 -0.241 0.031
-#> 5     normal              0           2     1      5     0.05  0.064 0.033
-#> 6     normal              0           2     1      6     0.15  0.142 0.045
-#>     2.5%    50%  97.5% n_eff  Rhat Bulk_ESS Tail_ESS
-#> 1  0.503  0.712  0.910   582 1.012      599      324
-#> 2  0.045  0.491  0.874   945 1.010     1050      289
-#> 3  0.108  0.185  0.262   302 1.003      315      351
-#> 4 -0.308 -0.242 -0.186   247 1.001      243      286
-#> 5  0.001  0.064  0.126   349 1.005      358      342
-#> 6  0.054  0.142  0.227   450 1.001      451      419
-#> %]  (Sampling)
-#> Chain 2: Iteration: 400 / 500 [ 80%]  (Sampling)
-#> Chain 2: Iteration: 450 / 500 [ 90%]  (Sampling)
-#> Chain 2: Iteration: 500 / 500 [100%]  (Sampling)
-#> Chain 2: 
-#> Chain 2:  Elapsed Time: 27.033 seconds (Warm-up)
-#> Chain 2:                75.741 seconds (Sampling)
-#> Chain 2:                102.774 seconds (Total)
-#> Chain 2: 
+#>    Param_stan     Param group      Model  Level         Type Param_Label
+#> 1 gammas[1,1]      mu_1     1 Structural Within Fixed effect       Trait
+#> 2 gammas[1,2]      mu_2     1 Structural Within Fixed effect       Trait
+#> 3 gammas[1,3] phi(1)_11     1 Structural Within Fixed effect     Dynamic
+#> 4 gammas[1,4] phi(1)_12     1 Structural Within Fixed effect     Dynamic
+#> 5 gammas[1,5] phi(1)_21     1 Structural Within Fixed effect     Dynamic
+#> 6 gammas[1,6] phi(1)_22     1 Structural Within Fixed effect     Dynamic
+#>   isRandom Random_type prior_type prior_location prior_scale Par_no true.val
+#> 1        1         mvn     normal              0          10      1     0.80
+#> 2        1         mvn     normal              0          10      2     0.30
+#> 3        1         mvn     normal              0           2      3     0.15
+#> 4        1         mvn     normal              0           2      4    -0.20
+#> 5        1         mvn     normal              0           2      5     0.05
+#> 6        1         mvn     normal              0           2      6     0.15
+#>     mean    sd   2.5%    50%  97.5% n_eff  Rhat Bulk_ESS Tail_ESS
+#> 1  0.717 0.114  0.462  0.717  0.937   364 1.004      377      325
+#> 2  0.489 0.221  0.075  0.484  0.935   617 1.005      651      346
+#> 3  0.182 0.034  0.112  0.182  0.246   274 1.005      272      299
+#> 4 -0.242 0.034 -0.312 -0.243 -0.176   182 1.023      185      224
+#> 5  0.066 0.033 -0.002  0.066  0.130   149 1.008      156      270
+#> 6  0.145 0.044  0.062  0.145  0.232   433 1.002      453      367
+#> 450 / 500 [ 90%]  (Sampling)
+#> Chain 1: Iteration: 500 / 500 [100%]  (Sampling)
+#> Chain 1: 
+#> Chain 1:  Elapsed Time: 11.682 seconds (Warm-up)
+#> Chain 1:                6.425 seconds (Sampling)
+#> Chain 1:                18.107 seconds (Total)
+#> Chain 1: 
 # }
 ```

@@ -74,16 +74,16 @@ fit <- mlts_fit(
 #> 
 #> SAMPLING FOR MODEL 'VAR_manifestCovsFix' NOW (CHAIN 1).
 #> Chain 1: 
-#> Chain 1: Gradient evaluation took 0.001174 seconds
-#> Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 11.74 seconds.
+#> Chain 1: Gradient evaluation took 0.001271 seconds
+#> Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 12.71 seconds.
 #> Chain 1: Adjust your expectations accordingly!
 #> Chain 1: 
 #> Chain 1: 
 #> 
 #> SAMPLING FOR MODEL 'VAR_manifestCovsFix' NOW (CHAIN 2).
 #> Chain 2: 
-#> Chain 2: Gradient evaluation took 0.001151 seconds
-#> Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 11.51 seconds.
+#> Chain 2: Gradient evaluation took 0.001201 seconds
+#> Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 12.01 seconds.
 #> Chain 2: Adjust your expectations accordingly!
 #> Chain 2: 
 #> Chain 2: 
@@ -91,39 +91,41 @@ fit <- mlts_fit(
 #> Chain 2: Iteration:   1 / 500 [  0%]  (Warmup)
 #> Chain 2: Iteration:  50 / 500 [ 10%]  (Warmup)
 #> Chain 1: Iteration:  50 / 500 [ 10%]  (Warmup)
-#> Chain 1: Iteration: 100 / 500 [ 20%]  (Warmup)
 #> Chain 2: Iteration: 100 / 500 [ 20%]  (Warmup)
-#> Chain 1: Iteration: 150 / 500 [ 30%]  (Warmup)
+#> Chain 1: Iteration: 100 / 500 [ 20%]  (Warmup)
 #> Chain 2: Iteration: 150 / 500 [ 30%]  (Warmup)
 #> Chain 2: Iteration: 200 / 500 [ 40%]  (Warmup)
-#> Chain 1: Iteration: 200 / 500 [ 40%]  (Warmup)
+#> Chain 1: Iteration: 150 / 500 [ 30%]  (Warmup)
 #> Chain 2: Iteration: 250 / 500 [ 50%]  (Warmup)
 #> Chain 2: Iteration: 251 / 500 [ 50%]  (Sampling)
 #> Chain 2: Iteration: 300 / 500 [ 60%]  (Sampling)
-#> Chain 1: Iteration: 250 / 500 [ 50%]  (Warmup)
-#> Chain 1: Iteration: 251 / 500 [ 50%]  (Sampling)
 #> Chain 2: Iteration: 350 / 500 [ 70%]  (Sampling)
 #> Chain 2: Iteration: 400 / 500 [ 80%]  (Sampling)
-#> Chain 1: Iteration: 300 / 500 [ 60%]  (Sampling)
 #> Chain 2: Iteration: 450 / 500 [ 90%]  (Sampling)
-#> Chain 1: Iteration: 350 / 500 [ 70%]  (Sampling)
 #> Chain 2: Iteration: 500 / 500 [100%]  (Sampling)
 #> Chain 2: 
-#> Chain 2:  Elapsed Time: 24.234 seconds (Warm-up)
-#> Chain 2:                8.46 seconds (Sampling)
-#> Chain 2:                32.694 seconds (Total)
+#> Chain 2:  Elapsed Time: 11.209 seconds (Warm-up)
+#> Chain 2:                3.814 seconds (Sampling)
+#> Chain 2:                15.023 seconds (Total)
 #> Chain 2: 
+#> Chain 1: Iteration: 200 / 500 [ 40%]  (Warmup)
+#> Chain 1: Iteration: 250 / 500 [ 50%]  (Warmup)
+#> Chain 1: Iteration: 251 / 500 [ 50%]  (Sampling)
+#> Chain 1: Iteration: 300 / 500 [ 60%]  (Sampling)
+#> Chain 1: Iteration: 350 / 500 [ 70%]  (Sampling)
 #> Chain 1: Iteration: 400 / 500 [ 80%]  (Sampling)
 #> Chain 1: Iteration: 450 / 500 [ 90%]  (Sampling)
 #> Chain 1: Iteration: 500 / 500 [100%]  (Sampling)
 #> Chain 1: 
-#> Chain 1:  Elapsed Time: 26.131 seconds (Warm-up)
-#> Chain 1:                7.607 seconds (Sampling)
-#> Chain 1:                33.738 seconds (Total)
+#> Chain 1:  Elapsed Time: 29.021 seconds (Warm-up)
+#> Chain 1:                44.566 seconds (Sampling)
+#> Chain 1:                73.587 seconds (Total)
 #> Chain 1: 
-#> Warning: There were 151 divergent transitions after warmup. See
+#> Warning: There were 146 divergent transitions after warmup. See
 #> https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
 #> to find out why this is a problem and how to eliminate them.
+#> Warning: There were 1 chains where the estimated Bayesian Fraction of Missing Information was low. See
+#> https://mc-stan.org/misc/warnings.html#bfmi-low
 #> Warning: Examine the pairs() plot to diagnose sampling problems
 #> Warning: The largest R-hat is NA, indicating chains have not mixed.
 #> Running the chains for more iterations may help. See

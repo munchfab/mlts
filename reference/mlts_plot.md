@@ -159,11 +159,9 @@ fit <- mlts_fit(
 #>  Note that obtaining (standardized) estimates by cluster,
 #>     requires settting `monitor_person_pars = TRUE`. However, keeping the default option
 #>     (`monitor_person_pars = FALSE`) can improve sampling times.
-#> Warning: There were 1 divergent transitions after warmup. See
+#> Warning: There were 190 divergent transitions after warmup. See
 #> https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
 #> to find out why this is a problem and how to eliminate them.
-#> Warning: There were 1 chains where the estimated Bayesian Fraction of Missing Information was low. See
-#> https://mc-stan.org/misc/warnings.html#bfmi-low
 #> Warning: Examine the pairs() plot to diagnose sampling problems
 #> Warning: The largest R-hat is NA, indicating chains have not mixed.
 #> Running the chains for more iterations may help. See

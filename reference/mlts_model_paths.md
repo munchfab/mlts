@@ -31,7 +31,7 @@ mlts_model_paths(
 - add_png:
 
   Logical. Set to `TRUE` to transform created PDF to .png file using
-  [`pdftools::pdf_convert`](https://docs.ropensci.org/pdftools//reference/pdf_render_page.html).
+  [`pdftools::pdf_convert`](https://docs.ropensci.org/pdftools/reference/pdf_render_page.html).
 
 - keep_tex:
 
@@ -73,7 +73,7 @@ mlts_model_paths(model = var_model)
 #> 2/3 [setup]
 #> 3/3        
 #> output file: pathmodel.knit.md
-#> /opt/hostedtoolcache/pandoc/3.8.3/x64/pandoc +RTS -K512m -RTS pathmodel.knit.md --to latex --from markdown+autolink_bare_uris+tex_math_single_backslash --output pathmodel.tex --lua-filter /home/runner/work/_temp/Library/rmarkdown/rmarkdown/lua/pagebreak.lua --lua-filter /home/runner/work/_temp/Library/rmarkdown/rmarkdown/lua/latex-div.lua --embed-resources --standalone --syntax-highlighting tango --pdf-engine pdflatex --variable graphics --lua-filter /home/runner/work/_temp/Library/rmarkdown/rmarkdown/lua/extract-data-uri.lua --include-in-header /tmp/RtmpzjA5k0/rmarkdown-str1e416fe5c944.html 
+#> /opt/hostedtoolcache/pandoc/3.8.3/x64/pandoc +RTS -K512m -RTS pathmodel.knit.md --to latex --from markdown+autolink_bare_uris+tex_math_single_backslash --output pathmodel.tex --lua-filter /home/runner/work/_temp/Library/rmarkdown/rmarkdown/lua/pagebreak.lua --lua-filter /home/runner/work/_temp/Library/rmarkdown/rmarkdown/lua/latex-div.lua --embed-resources --standalone --syntax-highlighting tango --pdf-engine pdflatex --variable graphics --lua-filter /home/runner/work/_temp/Library/rmarkdown/rmarkdown/lua/extract-data-uri.lua --include-in-header /tmp/RtmpEnMqVR/rmarkdown-str1e6d1a108d4e.html 
 #> Warning: error in running command
 #> ! sh: 1: pdflatex: not found
 #> Error: LaTeX failed to compile pathmodel.tex. See https://yihui.org/tinytex/r/#debugging for debugging tips. See pathmodel.log for more info.

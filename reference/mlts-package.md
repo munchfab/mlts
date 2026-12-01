@@ -15,6 +15,8 @@ Useful links:
 
 - <https://github.com/munchfab/mlts>
 
+- <https://munchfab.github.io/mlts/>
+
 - Report bugs at <https://github.com/munchfab/mlts/issues>
 
 ## Author
@@ -23,6 +25,9 @@ Useful links:
 ([ORCID](https://orcid.org/0000-0001-5296-5267)) \[copyright holder\]
 
 Authors:
+
+- Kenneth Koslowski <kenneth.koslowski@uni-leipzig.de>
+  ([ORCID](https://orcid.org/0000-0001-5296-5267)) \[copyright holder\]
 
 - Fabian Münch <fabian.felix.muench@uni-jena.de>
   ([ORCID](https://orcid.org/0000-0001-5591-9901))

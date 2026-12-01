@@ -12,6 +12,7 @@ summary(
   se = FALSE,
   prob = 0.95,
   bpe = c("mean"),
+  diag_incl_pp = FALSE,
   digits = 3,
   flag_signif = FALSE,
   ...
@@ -42,6 +43,13 @@ summary(
 
   Bayesian posterior estimate can be either "mean" (the default) or the
   "median" of the posterior distribution.
+
+- diag_incl_pp:
+
+  Logical. Should person-specific parameters be included in the
+  calculation of model convergence diagnostics (default = `FALSE`). Note
+  this is only relevant if the model was estimated with
+  `monitor_person_pars = TRUE`.
 
 - digits:
 
@@ -82,7 +90,7 @@ fit <- mlts_fit(
 #>  Note that obtaining (standardized) estimates by cluster,
 #>     requires settting `monitor_person_pars = TRUE`. However, keeping the default option
 #>     (`monitor_person_pars = FALSE`) can improve sampling times.
-#> Warning: There were 7 divergent transitions after warmup. See
+#> Warning: There were 1 divergent transitions after warmup. See
 #> https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
 #> to find out why this is a problem and how to eliminate them.
 #> Warning: There were 1 chains where the estimated Bayesian Fraction of Missing Information was low. See
@@ -105,67 +113,67 @@ summary(fit)
 #>    2 --> Y2
 #> Data: 1100 observations in 55 IDs
 #> Model convergence criteria: 
-#>   Maximum Potential Scale Reduction Factor (PSR; Rhat): 1.49 (should be < 1.01)
-#>   Minimum Bulk ESS: 4 (should be > 200, 100 per chain) 
-#>   Minimum Tail ESS: 23 (should be > 200, 100 per chain) 
-#>   Number of divergent transitions: 7 (should be 0) 
+#>   Maximum Potential Scale Reduction Factor (PSR; Rhat): 1.076 (should be < 1.01)
+#>   Minimum Bulk ESS: 24 (should be > 200, 100 per chain) 
+#>   Minimum Tail ESS: 47 (should be > 200, 100 per chain) 
+#>   Number of divergent transitions: 1 (should be 0) 
 #> 
 #> Posterior Summary Statistics
 #> Fixed Effects:
 #>                Mean    SD   2.5%  97.5%  Rhat Bulk_ESS Tail_ESS
-#>         mu_1  0.777 0.154  0.449  1.075 1.003      350      199
-#>         mu_2  0.341 0.180 -0.029  0.675 1.004      408      260
-#>    phi(1)_11  0.355 0.039  0.281  0.435 1.035       89       84
-#>    phi(1)_12 -0.107 0.045 -0.191 -0.028 1.004      298      287
-#>    phi(1)_21  0.059 0.039 -0.024  0.128 1.003      123      381
-#>    phi(1)_22  0.134 0.041  0.060  0.209 1.020      182      172
-#>  ln.sigma2_1 -0.207 0.058 -0.330 -0.098 1.044       64      121
-#>  ln.sigma2_2 -0.294 0.057 -0.405 -0.183 1.033      118      265
-#>    r.zeta_12 -0.145 0.032 -0.206 -0.080 1.011      376      313
+#>         mu_1  0.783 0.158  0.488  1.095 1.004      640      358
+#>         mu_2  0.304 0.170 -0.034  0.629 1.005      910      337
+#>    phi(1)_11  0.352 0.040  0.276  0.428 1.003      153      287
+#>    phi(1)_12 -0.111 0.048 -0.205 -0.017 1.009      362      316
+#>    phi(1)_21  0.055 0.038 -0.021  0.125 1.014      142      251
+#>    phi(1)_22  0.144 0.044  0.066  0.234 1.018      223      138
+#>  ln.sigma2_1 -0.200 0.054 -0.309 -0.100 1.003      166      260
+#>  ln.sigma2_2 -0.294 0.060 -0.414 -0.187 1.002      228      368
+#>    r.zeta_12 -0.149 0.032 -0.218 -0.087 1.000      463      274
 #> 
 #> Random Effects SDs:
 #>                     Mean    SD  2.5% 97.5%  Rhat Bulk_ESS Tail_ESS
-#>         sigma_mu_1 1.030 0.120 0.837 1.287 1.001      373      138
-#>         sigma_mu_2 1.296 0.144 1.063 1.659 1.001      346      231
-#>    sigma_phi(1)_11 0.104 0.058 0.023 0.236 1.337        5       23
-#>    sigma_phi(1)_12 0.226 0.052 0.127 0.331 1.075       32      150
-#>    sigma_phi(1)_21 0.168 0.041 0.094 0.259 1.026       74      118
-#>    sigma_phi(1)_22 0.192 0.043 0.114 0.279 1.017       71      100
-#>  sigma_ln.sigma2_1 0.152 0.082 0.035 0.336 1.382        5       58
-#>  sigma_ln.sigma2_2 0.260 0.091 0.071 0.419 1.018       45       86
+#>         sigma_mu_1 1.027 0.130 0.794 1.318 1.006      467      175
+#>         sigma_mu_2 1.303 0.136 1.064 1.602 1.004      910      504
+#>    sigma_phi(1)_11 0.120 0.046 0.043 0.213 1.060       41      140
+#>    sigma_phi(1)_12 0.239 0.048 0.142 0.334 1.003      172      168
+#>    sigma_phi(1)_21 0.184 0.048 0.083 0.274 1.045       44       57
+#>    sigma_phi(1)_22 0.186 0.049 0.093 0.281 1.019       83       47
+#>  sigma_ln.sigma2_1 0.186 0.075 0.059 0.337 1.071       24       65
+#>  sigma_ln.sigma2_2 0.288 0.086 0.128 0.462 1.076       33       69
 #> 
 #> Random Effects Correlations:
 #>                            Mean    SD   2.5%  97.5%  Rhat Bulk_ESS Tail_ESS
-#>                mu_1.mu_2 -0.118 0.126 -0.384  0.132 1.008      385      333
-#>           mu_1.phi(1)_11 -0.073 0.284 -0.637  0.479 1.026      228      194
-#>           mu_1.phi(1)_12  0.233 0.175 -0.125  0.557 1.009      245      353
-#>           mu_1.phi(1)_21 -0.069 0.210 -0.472  0.333 1.006      205      269
-#>           mu_1.phi(1)_22 -0.089 0.202 -0.465  0.309 1.005      322      329
-#>         mu_1.ln.sigma2_1  0.105 0.284 -0.383  0.701 1.020      144      169
-#>         mu_1.ln.sigma2_2  0.237 0.218 -0.222  0.634 1.030      159      221
-#>           mu_2.phi(1)_11 -0.096 0.314 -0.661  0.571 1.056      129       63
-#>           mu_2.phi(1)_12  0.097 0.175 -0.236  0.436 0.997      238      248
-#>           mu_2.phi(1)_21  0.096 0.208 -0.302  0.500 1.012      239      342
-#>           mu_2.phi(1)_22 -0.413 0.167 -0.711 -0.096 1.001      197      340
-#>         mu_2.ln.sigma2_1 -0.084 0.258 -0.552  0.420 1.009      107      128
-#>         mu_2.ln.sigma2_2 -0.025 0.204 -0.450  0.382 1.005      240      220
-#>      phi(1)_11.phi(1)_12  0.046 0.284 -0.468  0.597 1.021      110      105
-#>      phi(1)_11.phi(1)_21  0.116 0.316 -0.499  0.727 1.019       88      220
-#>      phi(1)_11.phi(1)_22  0.220 0.297 -0.435  0.713 1.030       84      169
-#>    phi(1)_11.ln.sigma2_1  0.217 0.324 -0.430  0.765 1.139       11      133
-#>    phi(1)_11.ln.sigma2_2 -0.023 0.307 -0.567  0.541 1.000       98      259
-#>      phi(1)_12.phi(1)_21 -0.296 0.231 -0.710  0.209 1.025      165      226
-#>      phi(1)_12.phi(1)_22  0.159 0.231 -0.295  0.612 1.019      125      301
-#>    phi(1)_12.ln.sigma2_1  0.300 0.307 -0.350  0.789 1.066       44      187
-#>    phi(1)_12.ln.sigma2_2  0.053 0.274 -0.463  0.576 1.034       86      128
-#>      phi(1)_21.phi(1)_22  0.139 0.253 -0.396  0.574 1.006      121      242
-#>    phi(1)_21.ln.sigma2_1 -0.101 0.286 -0.632  0.463 1.013      139      240
-#>    phi(1)_21.ln.sigma2_2 -0.267 0.268 -0.707  0.298 1.048      100      182
-#>    phi(1)_22.ln.sigma2_1  0.278 0.283 -0.316  0.750 1.015      141      215
-#>    phi(1)_22.ln.sigma2_2 -0.055 0.246 -0.558  0.394 1.012      124      326
-#>  ln.sigma2_1.ln.sigma2_2 -0.114 0.292 -0.660  0.457 1.007      168      201
+#>                mu_1.mu_2 -0.118 0.138 -0.376  0.156 1.009      815      345
+#>           mu_1.phi(1)_11 -0.052 0.284 -0.572  0.488 0.999      245      378
+#>           mu_1.phi(1)_12  0.233 0.180 -0.149  0.563 1.002      333      373
+#>           mu_1.phi(1)_21 -0.058 0.210 -0.455  0.357 1.016      235      406
+#>           mu_1.phi(1)_22 -0.137 0.202 -0.495  0.316 1.004      198      221
+#>         mu_1.ln.sigma2_1  0.055 0.253 -0.461  0.553 1.004      284      270
+#>         mu_1.ln.sigma2_2  0.240 0.193 -0.140  0.592 1.001      415      316
+#>           mu_2.phi(1)_11 -0.173 0.233 -0.591  0.330 1.008      380      286
+#>           mu_2.phi(1)_12  0.076 0.178 -0.269  0.427 0.998      476      504
+#>           mu_2.phi(1)_21  0.118 0.190 -0.220  0.488 1.005      358      248
+#>           mu_2.phi(1)_22 -0.412 0.172 -0.714 -0.062 1.003      387      380
+#>         mu_2.ln.sigma2_1 -0.067 0.250 -0.536  0.416 1.022      154      293
+#>         mu_2.ln.sigma2_2 -0.057 0.195 -0.433  0.297 1.001      308      340
+#>      phi(1)_11.phi(1)_12  0.094 0.271 -0.472  0.623 1.012      153       97
+#>      phi(1)_11.phi(1)_21  0.170 0.263 -0.322  0.636 1.025       89      255
+#>      phi(1)_11.phi(1)_22  0.283 0.257 -0.261  0.740 1.002      155      295
+#>    phi(1)_11.ln.sigma2_1  0.239 0.299 -0.389  0.747 1.035       76      252
+#>    phi(1)_11.ln.sigma2_2 -0.069 0.304 -0.670  0.512 1.010      109      217
+#>      phi(1)_12.phi(1)_21 -0.245 0.230 -0.678  0.179 1.014      144      168
+#>      phi(1)_12.phi(1)_22  0.139 0.230 -0.344  0.549 1.011      153      214
+#>    phi(1)_12.ln.sigma2_1  0.255 0.280 -0.381  0.731 1.011      148      217
+#>    phi(1)_12.ln.sigma2_2  0.035 0.238 -0.385  0.480 1.014      230      401
+#>      phi(1)_21.phi(1)_22  0.137 0.239 -0.348  0.597 1.031      149      250
+#>    phi(1)_21.ln.sigma2_1 -0.085 0.278 -0.605  0.492 1.000      146      243
+#>    phi(1)_21.ln.sigma2_2 -0.245 0.244 -0.693  0.238 1.012      239      283
+#>    phi(1)_22.ln.sigma2_1  0.283 0.276 -0.273  0.758 1.016      179      232
+#>    phi(1)_22.ln.sigma2_2 -0.042 0.254 -0.516  0.425 1.009      213      164
+#>  ln.sigma2_1.ln.sigma2_2 -0.111 0.289 -0.617  0.522 1.005      230      350
 #> 
-#> Samples were drawn using NUTS on Wed Oct 21 06:58:28 2026.
+#> Samples were drawn using NUTS on Tue Dec  1 11:57:36 2026.
 #> For each parameter, Bulk_ESS and Tail_ESS are measures of effective
 #> sample size, and Rhat is the potential scale reduction factor
 #> on split chains (at convergence, Rhat = 1).

@@ -48,6 +48,11 @@
 - [`mlts_standardized()`](https://munchfab.github.io/mlts/reference/mlts_standardized.md)
   : Get Standardized Estimates for an mlts Model
 
+- [`mlts_tab()`](https://munchfab.github.io/mlts/reference/mlts_tab.md)
+  :
+
+  Create a publication-ready summary table of a fitted `mltsfit` model
+
 - [`summary(`*`<mltsfit>`*`)`](https://munchfab.github.io/mlts/reference/summary.mltsfit.md)
   :
 

@@ -9,7 +9,7 @@ mlts_model(
   class = c("VAR"),
   q,
   p = NULL,
-  max_lag = c(1, 2, 3),
+  max_lag = c(0, 1, 2, 3),
   btw_factor = TRUE,
   btw_model = NULL,
   equal_loads_levels = FALSE,
@@ -20,13 +20,17 @@ mlts_model(
   inno_covs_dir = NULL,
   fixef_zero = NULL,
   ranef_zero = NULL,
+  ranef_str = "mvn",
+  ranef_iid = NULL,
   ranef_pred = NULL,
   out_pred = NULL,
   out_pred_add_btw = NULL,
   group = NULL,
   is_exogenous = NULL,
   incl_t0_effects = NULL,
+  incl_rDSEM_effects = NULL,
   incl_interaction_effects = NULL,
+  incl_CL_effects = TRUE,
   censor_left = NULL,
   censor_right = NULL,
   silent = FALSE
@@ -69,8 +73,8 @@ mlts_model(
 
   A list to indicate for which manifest indicator variables a common
   between-level factor should be modeled (see Details for detailed
-  instructions). At this point restricted to one factor per latent
-  construct.
+  instructions). At this point restricted to one latent factor per
+  indicator item.
 
 - equal_loads_levels:
 
@@ -126,6 +130,24 @@ mlts_model(
   (referring to the parameter labels in `model$Param`) should be
   constrained to zero.
 
+- ranef_str:
+
+  Character or list. Specify (joint) random effects distribution using
+  `mvn` (the default) to assume all random effects to stem from a joint
+  multivariate-normal distribution. Set to `iid` to assume all random
+  effects to be independently normally distributed. Complex
+  specifications assuming sets of random effects to stem from a joint
+  MVN distribution can be entered as list of character vectors
+  (referring to the parameter names). This is currently restricted to
+  two MVN distributions. All remaining random effects that are not part
+  of the list will be assumed iid.
+
+- ranef_iid:
+
+  Character. Vector of random effects to be assumed uncorrelated from
+  the remaining random effects (see also `ranef_str`). Only works in
+  combination with `ranef_str = TRUE`.
+
 - ranef_pred:
 
   A character vector or a named list. Include between-level covariate(s)
@@ -173,15 +195,28 @@ mlts_model(
 
 - incl_t0_effects:
 
-  A character vector. Experimental: Add contemporaneous effects to the
-  model. For example, to include an effect of the first construct on the
-  second construct at time \$t\$, following the general pattern for
-  naming of dynamic parameters in the mlts framework, can be included by
+  A character vector. Add contemporaneous effects to the model. For
+  example, to include an effect of the first construct on the second
+  construct at time \$t\$, following the general pattern for naming of
+  dynamic parameters in the mlts framework, can be included by
   specifying `phi(0)_21` where the `0` indicates the lag, the first
   subscript letter (`2`) the dependent, and the latter subscript (`1`)
   the independent construct. The respective within-level
   correlation/covariance of innovations between involved constructs will
   be excluded from the model accordingly.
+
+- incl_rDSEM_effects:
+
+  A character vector. Add a structural (contemporaneous) regression
+  effect(s) to the model. For each construct (`q`) which functions as
+  dependent variable in any of the specified effects, all remaining
+  dynamic (e.g., AR) effects are assumed for the residuals. Note that
+  this residual DSEM approach substantially differs from the common DSEM
+  approach! Following the general pattern for naming of dynamic
+  parameters in the mlts framework, can be included by specifying
+  `phi(s)_21` where the `s` indicates a structural effect, the first
+  subscript letter (`2`) the dependent, and the latter subscript (`1`)
+  the independent construct.
 
 - incl_interaction_effects:
 
@@ -196,6 +231,14 @@ mlts_model(
   followed by the respective lag in brackets. Note, that in this case
   the respective lag 0 effects need to be included separately using
   `incl_t0_effects`.
+
+- incl_CL_effects:
+
+  Logical or character vector. If `TRUE`, all possible cross-lagged
+  effects are included up to the maximum lag order in `max_lag`. Set to
+  `FALSE` to remove all cross-lagged effects from the model.
+  Alternatively, specify a vector of individual CL effects to include in
+  the model (e.g., "phi(1)\_12").
 
 - censor_left:
 
@@ -318,16 +361,26 @@ the COGITO study. *Multivariate behavioral research*, *53*(6), 820-841.
 #> r_mu_1.phi(1)_11               r_mu_1.phi(1)_11                  RE Cor
 #> r_mu_1.ln.sigma2_1           r_mu_1.ln.sigma2_1                  RE Cor
 #> r_phi(1)_11.ln.sigma2_1 r_phi(1)_11.ln.sigma2_1                  RE Cor
-#>                         isRandom prior_type prior_location prior_scale
-#> mu_1                           1     normal              0        10.0
-#> phi(1)_11                      1     normal              0         2.0
-#> ln.sigma2_1                    1     normal              0        10.0
-#> sigma_mu_1                     0     cauchy              0         2.5
-#> sigma_phi(1)_11                0     cauchy              0         2.5
-#> sigma_ln.sigma2_1              0     cauchy              0         2.5
-#> r_mu_1.phi(1)_11               0        LKJ              1          NA
-#> r_mu_1.ln.sigma2_1             0        LKJ              1          NA
-#> r_phi(1)_11.ln.sigma2_1        0        LKJ              1          NA
+#>                         isRandom Random_type prior_type prior_location
+#> mu_1                           1         mvn     normal              0
+#> phi(1)_11                      1         mvn     normal              0
+#> ln.sigma2_1                    1         mvn     normal              0
+#> sigma_mu_1                     0                 cauchy              0
+#> sigma_phi(1)_11                0                 cauchy              0
+#> sigma_ln.sigma2_1              0                 cauchy              0
+#> r_mu_1.phi(1)_11               0                    LKJ              1
+#> r_mu_1.ln.sigma2_1             0                    LKJ              1
+#> r_phi(1)_11.ln.sigma2_1        0                    LKJ              1
+#>                         prior_scale
+#> mu_1                           10.0
+#> phi(1)_11                       2.0
+#> ln.sigma2_1                    10.0
+#> sigma_mu_1                      2.5
+#> sigma_phi(1)_11                 2.5
+#> sigma_ln.sigma2_1               2.5
+#> r_mu_1.phi(1)_11                 NA
+#> r_mu_1.ln.sigma2_1               NA
+#> r_phi(1)_11.ln.sigma2_1          NA
 
  # Possible model extensions/restrictions:
  # 1. Introducing additional parameter constraints, such as fixing specific
