@@ -360,6 +360,7 @@ mlts_sim <- function(model, default = FALSE, N = NULL, N_G = NULL, TP, burn.in =
         }
       }
     }
+  }
 
     #### sample random effects from multivariate normal distribution and add to bmus
     btw_random = matrix(NA, nrow = N_G[gg], ncol = infos$n_random)
