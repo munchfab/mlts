@@ -278,8 +278,10 @@ mlts_sim <- function(model, default = FALSE, N = NULL, N_G = NULL, TP, burn.in =
       model$true.val <- round(model$true.val, 3)
 
       } else if ( is.null(model$true.val)) {
-      stop("No true parameter values provided in model$true.val. Set default = TRUE to run data generation with random true parameter values.",
+      stop(
+        paste("No true parameter values provided in model$true.val. Set default = TRUE to run data generation with random true parameter values.",
          "Alternatively, user-specified values for each parameter can be specified in an additional column `true.val` in model.")
+      )
     }
 
 
@@ -326,21 +328,23 @@ mlts_sim <- function(model, default = FALSE, N = NULL, N_G = NULL, TP, burn.in =
   }
   colnames(W[[gg]]) <- c("Intercept", cov_name)
 
-  for(i in 1:infos$n_random){
-    # get expected individual parameters
-    pred_use = infos$RE.PREDS[infos$RE.PREDS$re_no ==i,]
-    val_use = model$true.val[model$group==gg & model$Param %in% pred_use$Param]
 
-    if(nrow(pred_use)>0){
-      bmu[,i] = W[[gg]][,c(1,pred_use$pred_no+1)] %*% c(gammas[i], val_use)
-    } else {
-      bmu[,i] = gammas[i]
+
+    for(i in 1:infos$n_random){
+      # get expected individual parameters
+      pred_use = infos$RE.PREDS[infos$RE.PREDS$re_no ==i,]
+      val_use = model$true.val[model$group==gg & model$Param %in% pred_use$Param]
+
+      if(nrow(pred_use)>0){
+        bmu[,i] = W[[gg]][,c(1,pred_use$pred_no+1)] %*% c(gammas[i], val_use)
+      } else {
+        bmu[,i] = gammas[i]
+      }
     }
-  }
 
-  # calculate covariances from correlations
-  n_random = infos$n_random
-  rand.pars = infos$re_pars$Param
+    # calculate covariances from correlations
+    n_random = infos$n_random
+    rand.pars = infos$re_pars$Param
 
   # variance covariance matrix of random effects
   if(n_random == 1){
@@ -356,58 +360,54 @@ mlts_sim <- function(model, default = FALSE, N = NULL, N_G = NULL, TP, burn.in =
         }
       }
     }
-  }
 
-
-  #### sample random effects from multivariate normal distribution and add to bmus
-  btw_random = matrix(NA, nrow = N_G[gg], ncol = infos$n_random)
-
-  if(n_random == 1){
-    btw_random = bmu + stats::rnorm(n = N_G[gg], mean = 0, sd = cov_mat)
-  } else {
-    btw_random = bmu + mvtnorm::rmvnorm(n = N_G[gg], mean = rep(0, infos$n_random), sigma = cov_mat)
-  }
-  colnames(btw_random) = infos$fix_pars$Param[infos$is_random]
-
-  # check for AR parameters with absolute values below "1"
-  # check for AR parameters with absolute values below "1"
-  ar_param_names <- infos$fix_pars_dyn$Param[infos$fix_pars_dyn$isAR == 1]
-  posAR <- which(colnames(btw_random) %in% ar_param_names)
-
-  if (length(posAR) == 0){
-    ar_condition <- FALSE
-  } else if (sum(abs(btw_random[, posAR, drop = FALSE]) >= 1) > 0){
-    ar_condition = TRUE
-  } else {
-    ar_condition = FALSE
-  }
-
-  counter = 0
-  total_invalid_ar <- 0
-  while (ar_condition){
-    if (counter >= 100){
-      stop("Sampling was stopped, because AR effects bigger than 1 were sampled more than 100 times. Consider ",
-           "setting the true values of the fixed effect or the random effect SD to a lower value.")
-    }
-
-    invalid_ids <- which(apply(abs(btw_random[, posAR, drop = FALSE]) >= 1, 1, any))
-    total_invalid_ar <- total_invalid_ar + length(invalid_ids)
+    #### sample random effects from multivariate normal distribution and add to bmus
+    btw_random = matrix(NA, nrow = N_G[gg], ncol = infos$n_random)
     if(n_random == 1){
-      btw_random[invalid_ids, ] <- bmu[invalid_ids, , drop = FALSE] + stats::rnorm(n = length(invalid_ids), mean = 0, sd = cov_mat)
+      btw_random = bmu + stats::rnorm(n = N_G[gg], mean = 0, sd = cov_mat)
     } else {
-      btw_random[invalid_ids, ] <- bmu[invalid_ids, , drop = FALSE] + mvtnorm::rmvnorm(n = length(invalid_ids), mean = rep(0, infos$n_random), sigma = cov_mat)
+      btw_random = bmu + mvtnorm::rmvnorm(n = N_G[gg], mean = rep(0, infos$n_random), sigma = cov_mat)
     }
+    colnames(btw_random) = infos$fix_pars$Param[infos$is_random]
 
-    if (sum(abs(btw_random[, posAR, drop = FALSE]) >= 1) > 0){
+    # check for AR parameters with absolute values below "1"
+    ar_param_names <- infos$fix_pars_dyn$Param[infos$fix_pars_dyn$isAR == 1]
+    posAR <- which(colnames(btw_random) %in% ar_param_names)
+
+    if (length(posAR) == 0){
+      ar_condition <- FALSE
+    } else if (sum(abs(btw_random[, posAR, drop = FALSE]) >= 1) > 0){
       ar_condition = TRUE
     } else {
       ar_condition = FALSE
     }
-    counter = counter + 1
-  }
-  if (counter > 0) {
-    message("Resampled ", total_invalid_ar, " individual AR parameter(s) exceeding |1|.")
-  }
+
+    counter = 0
+    total_invalid_ar <- 0
+    while (ar_condition){
+      if (counter >= 100){
+        stop("Sampling was stopped, because AR effects bigger than 1 were sampled more than 100 times. Consider ",
+           "setting the true values of the fixed effect or the random effect SD to a lower value.")
+      }
+
+      invalid_ids <- which(apply(abs(btw_random[, posAR, drop = FALSE]) >= 1, 1, any))
+      total_invalid_ar <- total_invalid_ar + length(invalid_ids)
+      if(n_random == 1){
+        btw_random[invalid_ids, ] <- bmu[invalid_ids, , drop = FALSE] + stats::rnorm(n = length(invalid_ids), mean = 0, sd = cov_mat)
+      } else {
+        btw_random[invalid_ids, ] <- bmu[invalid_ids, , drop = FALSE] + mvtnorm::rmvnorm(n = length(invalid_ids), mean = rep(0, infos$n_random), sigma = cov_mat)
+      }
+
+      if (sum(abs(btw_random[, posAR, drop = FALSE]) >= 1) > 0){
+        ar_condition = TRUE
+      } else {
+        ar_condition = FALSE
+      }
+      counter = counter + 1
+    }
+    if (counter > 0) {
+      message("Resampled ", total_invalid_ar, " individual AR parameter(s) exceeding |1|.")
+    }
 
 
   # now combine fixed effects and random effects
@@ -523,6 +523,9 @@ mlts_sim <- function(model, default = FALSE, N = NULL, N_G = NULL, TP, burn.in =
     }
 
     # return list
+    re_pars <- btw[, infos$is_random, drop = FALSE]
+    colnames(re_pars) <- infos$fix_pars$Param[infos$is_random]
+
     VARsimData = list(
       model = model,
       data = data,

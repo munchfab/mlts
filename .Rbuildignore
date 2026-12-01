@@ -10,3 +10,7 @@ stanExports_*
 ^doc$
 ^Meta$
 ^revdep$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^\.github$
