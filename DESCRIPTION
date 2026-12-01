@@ -23,6 +23,7 @@ BugReports: https://github.com/munchfab/mlts/issues
 Imports:
     cowplot,
     dplyr (>= 1.1.3),
+    plyr,
     e1071,
     ggplot2,
     methods,
