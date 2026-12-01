@@ -152,24 +152,35 @@ mlts_sim <- function(model, default = FALSE, N = NULL, N_G = NULL, TP, burn.in =
       ## PHIs ====
 
       # dynamic parameters separately for each lag
-      phis = infos$fix_pars_dyn
-      phis$true.val = NA
-      ## start with lag 1 ARs
-      n_sample = nrow(phis[phis$Lag == 1 & phis$isAR == 1,])
-      phis$true.val[phis$Lag == 1 & phis$isAR == 1] = sample(x = seq(from=.15,to=0.3,by=0.05), replace = TRUE, size = n_sample)
-      n_sample = nrow(phis[phis$Lag == 1 & phis$isAR == 0,])
-      phis$true.val[phis$Lag == 1 & phis$isAR == 0] = sample(x = seq(from=-0.2,to=0.1,by=0.05),replace = TRUE, size = n_sample)
-      ## add higher order effects
-      if(infos$maxLag>1){
-        for(i in 1:nrow(phis)){
-          if(phis$Lag[i] > 1){
-            phi.lag1 = phis$true.val[phis$Param == paste0("phi(1)_",phis$Dout[i],phis$Dpred[i])]
-            phis$true.val[i] = phi.lag1/as.numeric(phis$Lag[i])
+      if(nrow(infos$fix_pars_dyn)>0){
+        phis = infos$fix_pars_dyn
+        phis$true.val = NA
+        ## start with lag 1 ARs
+        n_sample = nrow(phis[phis$Lag == 1 & phis$isAR == 1,])
+        phis$true.val[phis$Lag == 1 & phis$isAR == 1] = sample(x = seq(from=.15,to=0.3,by=0.05), replace = TRUE, size = n_sample)
+        n_sample = nrow(phis[phis$Lag == 1 & phis$isAR == 0,])
+        phis$true.val[phis$Lag == 1 & phis$isAR == 0] = sample(x = seq(from=-0.2,to=0.1,by=0.05),replace = TRUE, size = n_sample)
+        ## add higher order effects
+        if(infos$maxLag>1){
+          for(i in 1:nrow(phis)){
+            if(phis$Lag[i] > 1){
+              phi.lag1 = phis$true.val[phis$Param == paste0("phi(1)_",phis$Dout[i],phis$Dpred[i])]
+              phis$true.val[i] = phi.lag1/as.numeric(phis$Lag[i])
+            }
           }
         }
+        vals  <- round(phis$true.val,3)
+      } else {
+        vals <- c()
       }
 
-      vals  <- round(phis$true.val,3)
+      # add rdsem-paths:
+      if(sum(infos$N_pred_rdsem)>0){
+        rdsem_vals = sample(c(seq(from = -0.7, to = -0.1, by = 0.1),seq(from = 0.1, to = 0.7, by = 0.1)),
+                            size = sum(infos$N_pred_rdsem))
+        vals <- round(c(rdsem_vals, vals),3)
+      }
+
       model <- add_trues(model, type = type, label = "Dynamic", group = gg, values = vals)
       #-
 
@@ -178,9 +189,9 @@ mlts_sim <- function(model, default = FALSE, N = NULL, N_G = NULL, TP, burn.in =
       if(nrow(t0_effect) > 0){
         for(i in 1:nrow(t0_effect)){
           # choose value according to the respective lagged effect - if present
-          lag_value = model$true.val[model$group == gg, model$Param == paste0("phi(1)_",t0_effect$Dout[i],t0_effect$Dpred[i])]
+          lag_value = model$true.val[model$group == gg & model$Param == paste0("phi(1)_",t0_effect$Dout[i],t0_effect$Dpred[i])]
 
-          if(is.numeric(lag_value)){
+          if(length(lag_value)>0){
             vals <- 1.2 * lag_value
           } else {
             vals <- sample(x = seq(from=-0.15,to=0.15,by=0.05),size = 1)
@@ -297,6 +308,7 @@ mlts_sim <- function(model, default = FALSE, N = NULL, N_G = NULL, TP, burn.in =
   # store final person parameters as a list
   btw <- list()
   W <- list()
+  btw_rand_list <- list()
   for( gg in 1:infos$G ){
 
   # FIXED EFFECTS
@@ -334,17 +346,17 @@ mlts_sim <- function(model, default = FALSE, N = NULL, N_G = NULL, TP, burn.in =
     n_random = infos$n_random
     rand.pars = infos$re_pars$Param
 
-    # variance covariance matrix of random effects
-    if(n_random == 1){
-      cov_mat = model$true.val[model$Type=="Random effect SD" & model$group == gg]
-    } else {
-      cov_mat = diag(model$true.val[model$Type=="Random effect SD" & model$group == gg]^2)
-      for(i in 1:n_random){
-        for(j in 1:n_random){
-          if(i < j){
-            r = model$true.val[model$Param == paste0("r_",rand.pars[i],".", rand.pars[j]) & model$group == gg]
-            cov_mat[i,j] = cov_mat[j,i] <- r * sqrt(cov_mat[i,i]) * sqrt(cov_mat[j,j])
-          }
+  # variance covariance matrix of random effects
+  if(n_random == 1){
+    cov_mat = model$true.val[model$Type=="Random effect SD" & model$group == gg]
+  } else {
+    cov_mat = diag(model$true.val[model$Type=="Random effect SD" & model$group == gg]^2)
+    for(i in 1:n_random){
+      for(j in 1:n_random){
+        if(i < j){
+          r = model$true.val[model$Param == paste0("r_",rand.pars[i],".", rand.pars[j]) & model$group == gg]
+          if(length(r) == 0){r = 0}
+          cov_mat[i,j] = cov_mat[j,i] <- r * sqrt(cov_mat[i,i]) * sqrt(cov_mat[j,j])
         }
       }
     }
@@ -361,7 +373,7 @@ mlts_sim <- function(model, default = FALSE, N = NULL, N_G = NULL, TP, burn.in =
     # check for AR parameters with absolute values below "1"
     ar_param_names <- infos$fix_pars_dyn$Param[infos$fix_pars_dyn$isAR == 1]
     posAR <- which(colnames(btw_random) %in% ar_param_names)
-    
+
     if (length(posAR) == 0){
       ar_condition <- FALSE
     } else if (sum(abs(btw_random[, posAR, drop = FALSE]) >= 1) > 0){
@@ -407,7 +419,9 @@ mlts_sim <- function(model, default = FALSE, N = NULL, N_G = NULL, TP, burn.in =
   if(infos$n_innos_fix>0){
     for(i in infos$innos_fix_pos)
       btw[[gg]][,infos$innos_pos[i]] = rep(model$true.val[model$Type=="Fixed effect" & model$Param_Label == "Innovation Variance"& model$group == gg][i],times=N_G[gg])
-    }
+  }
+
+  btw_rand_list[[gg]] <- btw_random
   }
 
   #### WITHIN-LEVEL PROCESS ====================================================
@@ -515,7 +529,7 @@ mlts_sim <- function(model, default = FALSE, N = NULL, N_G = NULL, TP, burn.in =
     VARsimData = list(
       model = model,
       data = data,
-      RE.pars = re_pars
+      RE.pars = do.call(rbind,btw_rand_list)
     )
 
     # add class

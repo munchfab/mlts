@@ -65,6 +65,9 @@
 #' @param monitor_all_pars Logical. Should all parameters be stored? Default is FALSE.
 #' @param get_SD_latent Logical. Set to `TRUE` to obtain standardized estimates
 #' in multiple-indicator models.
+#' @param check_within_variance Logical. Set to `FALSE` to avoid initial checks
+#' to identify clusters with no within-cluster variance on any of the time series
+#' variables (not recommended).
 #' @param print_message Logical. Print messages based on defined inputs (default = TRUE).
 #' @param print_warning Logical. Print warnings based on defined inputs (default = TRUE).
 #' @param fit_model Logical. Set to FALSE to avoid fitting the model which may be
@@ -136,6 +139,7 @@ mlts_fit <- function(model,
                      fit_model = TRUE,
                      print_message = TRUE,
                      print_warning = TRUE,
+                     check_within_variance = TRUE,
                      ...
 ){
 
@@ -175,8 +179,8 @@ mlts_fit <- function(model,
     if(print_message == TRUE){message("Simulated data provided:",
     "\nTrue scores used in the data generation will be added to the returned object.")}
 
-    par_labels <- merge(x = par_labels, data$model[,c("Param", "true.val")],
-                       by = "Param", sort = FALSE)
+    par_labels <- merge(x = par_labels, data$model[,c("Param","group", "true.val")],
+                       by = c("Param", "group"), sort = FALSE)
 
     # store true values of indivdual parameters
     re.trues <- data$RE.pars
@@ -248,16 +252,19 @@ mlts_fit <- function(model,
   }
   # initial data checks --------------------------------------------------
   ## any variables with zero variance in any of the clusters
-  ids = unique(data[,id])
-  data.test <- data
-  data.test$ID = data[,id]
-  for(i in 1:length(ts)){
-    for(j in 1:length(ids)){
-     if(stats::var(data.test[data.test$ID == ids[j], ts[i]], na.rm = TRUE) == 0){
-       stop(paste0("Within-cluster variance is zero for indicator ", ts[i], " in cluster ", ids[j]))
-     }
+  if(check_within_variance == TRUE){
+    ids = unique(data[,id])
+    data.test <- data
+    data.test$ID = data[,id]
+    for(i in 1:length(ts)){
+      for(j in 1:length(ids)){
+        if(stats::var(data.test[data.test$ID == ids[j], ts[i]], na.rm = TRUE) == 0){
+        stop(paste0("Within-cluster variance is zero for indicator ", ts[i], " in cluster ", ids[j]))
+        }
+      }
     }
   }
+
   ## any missing data between-level variables
   btw_vars = c(names(covariates), names(outcomes), names(outcome_pred_btw))
   if(length(btw_vars)>0){
@@ -335,7 +342,7 @@ mlts_fit <- function(model,
                           center_covs = center_covs, group = group)
 
     # model fit
-    pars <- c("gammas","b_fix", "sigma", "sd_R", "bcorr",
+    pars <- c("gammas","b_fix", "sigma", "sd_R", "bcorr", "bcorr2",
               "b_re_pred", "b_out_pred", "alpha_out", "sigma_out")
     if(monitor_person_pars == TRUE){
       pars = c(pars, "b_free")
@@ -460,6 +467,7 @@ mlts_fit <- function(model,
     # add model parameter labels
     sums$Param_stan = row.names(sums)
     pop.sums <- merge(par_labels, y = sums, by = "Param_stan", sort = FALSE)
+    pop.sums <- pop.sums[order(pop.sums$Par_no),]
 
     # create individual parameter summary table
     if(monitor_person_pars == TRUE){
@@ -497,13 +505,13 @@ mlts_fit <- function(model,
           "Param" = rep(colnames(re.trues), each = nrow(re.trues)),
           "true.val" = as.vector(re.trues)
         )
-        sums.i = merge(x = sums.i.true, sums.i, by = c("num_id", "Param"), all = TRUE)
+        sums.i = merge(x = sums.i.true, sums.i, by = c("num_id", "Param"), all = TRUE, sort=FALSE)
       }
 
 
       # add original subject identifier
       id.match = unique(data[c(id, "num_id")])
-      sums.i = merge(id.match, y = sums.i, by = "num_id", all = TRUE)
+      sums.i = merge(id.match, y = sums.i, by = "num_id", all = TRUE, sort=FALSE)
 
     } else {
 
