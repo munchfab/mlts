@@ -26,7 +26,7 @@ The `mlts` package allows fitting multilevel manifest or latent time series mode
 
 At this stage, the package incorporates the means for:
 
-* Etimation of two-level vector autoregressive models, which flexibly handle
+* Estimation of two-level vector autoregressive models, which flexibly handle
 
   * multiple time-varying constructs (maximum of nine),
 
