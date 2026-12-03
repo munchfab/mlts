@@ -39,8 +39,14 @@
 - [`mlts_pp_check()`](https://munchfab.github.io/mlts/reference/mlts_pp_check.md)
   : Posterior Predictive Checks for Multilevel Latent Time Series Models
 
+- [`mlts_predict()`](https://munchfab.github.io/mlts/reference/mlts_predict.md)
+  : Predictions for Multilevel Latent Time Series Models
+
 - [`mlts_rel()`](https://munchfab.github.io/mlts/reference/mlts_rel.md)
   : Reliability estimates for individual model parameters
+
+- [`mlts_residuals()`](https://munchfab.github.io/mlts/reference/mlts_residuals.md)
+  : Residuals for Multilevel Latent Time Series Models
 
 - [`mlts_sim()`](https://munchfab.github.io/mlts/reference/mlts_sim.md)
   : Simulate data from mlts model
