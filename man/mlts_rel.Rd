@@ -83,7 +83,7 @@ observed variables.
 The \code{"RMU"} implementation is described in:
 Bignardi, G., Kievit, R. A., & Bürkner, P.C. (2025),
 \emph{A general method for estimating reliability using Bayesian Measurement Uncertainty},
-PsyArXiv. \url{https://osf.io/preprints/psyarxiv/h54k8_v1}
+PsyArXiv. https://osf.io/preprints/psyarxiv/h54k8_v1
 }
 \examples{
 \dontrun{
