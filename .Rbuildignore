@@ -14,3 +14,7 @@ stanExports_*
 ^docs$
 ^pkgdown$
 ^\.github$
+^index\.Rmd$
+^index\.html$
+^index\.md$
+^vignettes/get_started\.Rmd$

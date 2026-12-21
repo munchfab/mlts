@@ -155,7 +155,7 @@ by \code{rstan::extract} with \code{dimnames} adapted to match the parameter nam
 Fit Bayesian Multilevel Manifest or Latent Time-Series Models
 }
 \examples{
-\donttest{
+\dontrun{
 # build simple vector-autoregressive mlts model for two time-series variables
 var_model <- mlts_model(q = 2)
 

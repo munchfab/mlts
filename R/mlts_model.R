@@ -419,7 +419,7 @@ mlts_model <- function(class = c("VAR"), q, p = NULL, max_lag = c(0,1,2,3),
   rand.pars = FE[FE$isRandom == 1,"Param"]
   n_rand = length(rand.pars)
   if(n_rand>1){
-    temp = t(combn(rand.pars,2))
+    temp = t(utils::combn(rand.pars,2))
     btw.cov_pars = paste0("r_", temp[,1],".", temp[,2])
 
     ## random effect correlations

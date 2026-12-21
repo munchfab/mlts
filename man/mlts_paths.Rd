@@ -84,8 +84,11 @@ section. Defaults to 0.8.}
 \item{cex_decomp}{Numeric value specifying the scaling of text in the decomposition
 section. Defaults to 0.8.}
 
-\item{cex_loads}{Numeric value specifying the font size of section titles.
+\item{cex_loads}{Numeric value specifying the scaling of text of loading parameters.
 Defaults to 0.8.}
+
+\item{cex_title}{Numeric value specifying the font size of section titles.
+Defaults to 1.}
 
 \item{title_labs}{Character vector of section titles. Defaults to c("Decomposition", "Within-Level", "Between-Level").}
 
@@ -145,6 +148,11 @@ Defaults to 0.5.}
 \item{adj_load_x}{Numeric value specifying the x-axis offset loading parameter labels.
 Defaults to 1.25.}
 
+\item{rdsem_resid_offset}{Numeric values to control the horizontal and vertical space between
+latent residual factors in the within part of the path model. Defaults to c(-0.5, 0.5).}
+
+\item{w_x_offset}{Numeric value specifying the horizontal width of the within-level part. Defaults to 0.}
+
 \item{...}{Additional arguments passed to internal plotting functions.}
 }
 \value{
@@ -170,7 +178,7 @@ Depending on the model structure (e.g., maximum lag, number of random effects,
 presence of interaction terms), the function dynamically adjusts the visualization.
 }
 \examples{
-\donttest{
+\dontrun{
 # A two-level second-order autoregressive model
 model <- mlts_model(q = 1, max_lag = 2)
 

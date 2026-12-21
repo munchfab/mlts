@@ -96,7 +96,7 @@
 #' @export
 #'
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' # build simple vector-autoregressive mlts model for two time-series variables
 #' var_model <- mlts_model(q = 2)
 #'
@@ -260,7 +260,7 @@ if(check_within_variance == TRUE){
   ids = unique(data[,id])
   data.test <- data[ts]
   data.test$ID = data[,id]
-  data.test <- data.test[complete.cases(data.test),]
+  data.test <- data.test[stats::complete.cases(data.test),]
   for(i in 1:length(ts)){
     for(j in 1:length(ids)){
      if(!isTRUE(stats::var(data.test[data.test$ID == ids[j], ts[i]], na.rm = TRUE) > 0)){

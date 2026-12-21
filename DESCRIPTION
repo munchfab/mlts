@@ -39,7 +39,8 @@ Imports:
     shape,
     diagram,
     grDevices,
-    graphics
+    graphics,
+    MOTE
 Suggests: 
     knitr,
     testthat (>= 3.0.0)
@@ -57,5 +58,4 @@ LinkingTo:
 SystemRequirements: GNU make
 VignetteBuilder: knitr
 LazyData: true
-Config/roxygen2/version: 8.1.0
-RoxygenNote: 7.3.3
+Config/roxygen2/version: 8.1.2

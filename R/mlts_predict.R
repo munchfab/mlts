@@ -165,9 +165,9 @@ mlts_predict <- function(fit_obj, ts, summary = TRUE, se = TRUE, ci = TRUE, ci_l
     b_free[1, , ] <- matrix(b_free_samples, nrow = N, ncol = n_random, byrow = TRUE)
 
     if (n_fixed > 0){
-      b_fix_col <- tail(colnames(rstan::get_posterior_mean(fit_obj$stanfit, "b_fix")), 1)
+      b_fix_col <- utils::tail(colnames(rstan::get_posterior_mean(fit_obj$stanfit, "b_fix")), 1)
       b_fix_samples <- rstan::get_posterior_mean(fit_obj$stanfit, "b_fix")[, b_fix_col]
-      
+
       b_fix <- array(NA_real_, dim = c(1, G, n_fixed))
       b_fix[1, , ] <- matrix(b_fix_samples, nrow = G, ncol = n_fixed, byrow = TRUE)
     }
@@ -306,7 +306,7 @@ mlts_predict <- function(fit_obj, ts, summary = TRUE, se = TRUE, ci = TRUE, ci_l
     return(result_df)
     }
 
-  } else { 
+  } else {
     out_mat_mu <- array(NA_real_, dim = c(S, nrow(fit_obj$data), D_cen))
     out_mat_y_pred <- array(NA_real_, dim = c(S, nrow(fit_obj$data), D_cen))
     pos = 1

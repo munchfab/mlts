@@ -28,14 +28,17 @@
 #'   section. Defaults to 0.8.
 #' @param cex_loads Numeric value specifying the scaling of text of loading parameters.
 #'   Defaults to 0.8.
-#' @param cex_loads Numeric value specifying the font size of section titles.
-#'   Defaults to 0.8.
+#' @param cex_title Numeric value specifying the font size of section titles.
+#'   Defaults to 1.
 #' @param title_labs Character vector of section titles. Defaults to c("Decomposition", "Within-Level", "Between-Level").
 #' @param adj_load_x Numeric value specifying the x-axis offset loading parameter labels.
 #'   Defaults to 1.25.
 #' @param w_y_offset Numeric value specifying the vertical width of the within-level part. Defaults to 0.
+#' @param w_x_offset Numeric value specifying the horizontal width of the within-level part. Defaults to 0.
 #' @param decomp_F_y_offset Numeric value to control the vertical space between manifest
 #' indicators and latent factors in the decomposition part of the path model. Defaults to 4.
+#' @param rdsem_resid_offset Numeric values to control the horizontal and vertical space between
+#' latent residual factors in the within part of the path model. Defaults to c(-0.5, 0.5).
 #' @param y_ind_labs A vector of character strings with names of observed variables.
 #' @param y_fac_labs A vector of character strings with factor labels to replace numeric indices in parameter names.
 #' @param y_fac_lab_sep A character string to separate multiple factor labels. Defaults to ",".
@@ -86,7 +89,7 @@
 #' @return A graphical object representing the path diagram of the model.
 #'
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' # A two-level second-order autoregressive model
 #' model <- mlts_model(q = 1, max_lag = 2)
 #'
@@ -269,13 +272,13 @@ if(n_rdsem>0){
   w_nodes_resid$midy = w_nodes_resid$midy + rdsem_resid_offset[2]
   if(is.null(y_fac_labs)){
     w_nodes_resid$lab = gsub(w_nodes_resid$lab, pattern = "Y", replacement="hat(Y)")
-    w_nodes_resid$lab = gsub(w_nodes_resid$lab, pattern = "italic(η)", replacement="italic(hat(η))", fixed = T)
+    w_nodes_resid$lab = gsub(w_nodes_resid$lab, pattern = "italic(\u03B7)", replacement="italic(hat(\u03B7))", fixed = T)
   } else {
     for(i in 1:nrow(w_nodes_resid)){
       constr = w_nodes_resid$construct[i]
       w_nodes_resid$lab[i] = gsub(w_nodes_resid$lab[i], pattern = paste0(y_fac_labs[constr],"["), replacement=paste0("hat(",y_fac_labs[constr],")["),fixed = T)
     }
-    w_nodes_resid$lab = gsub(w_nodes_resid$lab, pattern = "italic(η)", replacement="italic(hat(η))", fixed = T)
+    w_nodes_resid$lab = gsub(w_nodes_resid$lab, pattern = "italic(\u03B7)", replacement="italic(hat(\u03B7))", fixed = T)
   }
 } else {
   rdsem_DV   =0

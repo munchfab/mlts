@@ -17,16 +17,16 @@ update_model_REcors <- function(model) {
   }
 
   if(all(rand.pars_types == "mvn") & length(rand.pars)>1){
-    temp = t(combn(rand.pars,2))
+    temp = t(utils::combn(rand.pars,2))
     btw.cov_pars <- paste0("r_", temp[,1], ".", temp[,2])
   }
 
   if(any(rand.pars_types == "mvn") & sum(rand.pars_types == "mvn") > 1){
-    temp = t(combn(rand.pars[rand.pars_types == "mvn"],2))
+    temp = t(utils::combn(rand.pars[rand.pars_types == "mvn"],2))
     btw.cov_pars <- paste0("r_", temp[,1], ".", temp[,2])
   }
   if(any(rand.pars_types == "mvn2") & sum(rand.pars_types == "mvn2") > 1){
-    temp = t(combn(rand.pars[rand.pars_types == "mvn2"],2))
+    temp = t(utils::combn(rand.pars[rand.pars_types == "mvn2"],2))
     btw.cov_pars <- c(btw.cov_pars, paste0("r_", temp[,1], ".", temp[,2]))
   }
 

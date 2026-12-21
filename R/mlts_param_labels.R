@@ -55,11 +55,11 @@ mlts_param_labels <- function(model){
       rand_pars_pos = 1:length(rand_pars)
       mvn1_pars = rand_pars[infos$pos_mvn1]
       mvn2_pars = rand_pars[infos$pos_mvn2]
-      temp = t(combn(1:length(mvn1_pars),2))
+      temp = t(utils::combn(1:length(mvn1_pars),2))
       mvn1_pars_stan = paste0("bcorr[",g,",",temp[,1],",",temp[,2],"]")
 
       if(length(mvn2_pars)>0){
-        temp = t(combn(1:length(mvn2_pars),2))
+        temp = t(utils::combn(1:length(mvn2_pars),2))
         mvn2_pars_stan = paste0("bcorr2[",g,",",temp[,1],",",temp[,2],"]")
         mvn1_pars_stan = c(mvn1_pars_stan, mvn2_pars_stan)
       }
