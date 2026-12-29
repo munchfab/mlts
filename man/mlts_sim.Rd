@@ -14,7 +14,8 @@ mlts_sim(
   seed = NULL,
   seed.true = 1,
   btw.var.sds = NULL,
-  exogenous = NULL
+  exogenous = NULL,
+  n_resample = 0
 )
 }
 \arguments{
@@ -43,6 +44,9 @@ variable(s) will be set to 0 per default.}
 
 \item{exogenous}{Matrix of numeric values of exogenous variables with \code{N}*(\code{TP}+\code{burn.in})
 rows and separate columns for each variable.}
+
+\item{n_resample}{integer. Specify many resamples of absolute individual AR effects greater or equal to 1
+can be drawn. Defaults to zero.}
 }
 \value{
 An object of class \code{"mlts_simdata"}.

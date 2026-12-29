@@ -19,6 +19,8 @@
 #' variable(s) will be set to 0 per default.
 #' @param exogenous Matrix of numeric values of exogenous variables with `N`*(`TP`+`burn.in`)
 #' rows and separate columns for each variable.
+#' @param n_resample integer. Specify many resamples of absolute individual AR effects greater or equal to 1
+#' can be drawn. Defaults to zero.
 #' @return An object of class \code{"mlts_simdata"}.
 #' The object is a list containing the following components:
 #' \item{model}{the model object passed to `mlts_sim` with true parameter values used
@@ -60,7 +62,7 @@
 #'
 
 mlts_sim <- function(model, default = FALSE, N = NULL, N_G = NULL, TP, burn.in = 50, seed = NULL,
-                     seed.true = 1, btw.var.sds = NULL, exogenous = NULL){
+                     seed.true = 1, btw.var.sds = NULL, exogenous = NULL, n_resample = 0){
 
 
 
@@ -386,9 +388,10 @@ mlts_sim <- function(model, default = FALSE, N = NULL, N_G = NULL, TP, burn.in =
     counter = 0
     total_invalid_ar <- 0
     while (ar_condition){
-      if (counter >= 100){
-        stop("Sampling was stopped, because AR effects bigger than 1 were sampled more than 100 times. Consider ",
-           "setting the true values of the fixed effect or the random effect SD to a lower value.")
+      if (counter >= n_resample){
+        stop(
+          paste0("Sampling was stopped because absolute AR effects bigger than 1 were sampled more than ",
+          n_resample, " times. Consider setting n_resample to a higher value or setting the true values of the fixed effect or the random effect SD to a lower value."))
       }
 
       invalid_ids <- which(apply(abs(btw_random[, posAR, drop = FALSE]) >= 1, 1, any))
