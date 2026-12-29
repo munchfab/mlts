@@ -19,8 +19,12 @@
 #' variable(s) will be set to 0 per default.
 #' @param exogenous Matrix of numeric values of exogenous variables with `N`*(`TP`+`burn.in`)
 #' rows and separate columns for each variable.
-#' @param n_resample integer. Specify many resamples of absolute individual AR effects greater or equal to 1
-#' can be drawn. Defaults to zero.
+#' @param n_resample integer. Maximum number of individuals allowed to have invalid
+#'   autoregressive (AR) effects (i.e., absolute AR effects greater than or
+#'   equal to 1) before resampling is stopped with an error. Resampling is
+#'   performed iteratively for individuals with invalid AR effects until
+#'   all AR effects satisfy the constraint or the number of individuals
+#'   requiring resampling is no longer below this limit. Defaults to 0.
 #' @return An object of class \code{"mlts_simdata"}.
 #' The object is a list containing the following components:
 #' \item{model}{the model object passed to `mlts_sim` with true parameter values used
@@ -376,42 +380,61 @@ mlts_sim <- function(model, default = FALSE, N = NULL, N_G = NULL, TP, burn.in =
     # check for AR parameters with absolute values below "1"
     ar_param_names <- infos$fix_pars_dyn$Param[infos$fix_pars_dyn$isAR == 1]
     posAR <- which(colnames(btw_random) %in% ar_param_names)
-
-    if (length(posAR) == 0){
-      ar_condition <- FALSE
-    } else if (sum(abs(btw_random[, posAR, drop = FALSE]) >= 1) > 0){
-      ar_condition = TRUE
-    } else {
-      ar_condition = FALSE
-    }
-
     counter = 0
     total_invalid_ar <- 0
-    while (ar_condition){
-      if (counter >= n_resample){
-        stop(
-          paste0("Sampling was stopped because absolute AR effects bigger than 1 were sampled more than ",
-          n_resample, " times. Consider setting n_resample to a higher value or setting the true values of the fixed effect or the random effect SD to a lower value."))
-      }
 
-      invalid_ids <- which(apply(abs(btw_random[, posAR, drop = FALSE]) >= 1, 1, any))
-      total_invalid_ar <- total_invalid_ar + length(invalid_ids)
-      if(n_random == 1){
-        btw_random[invalid_ids, ] <- bmu[invalid_ids, , drop = FALSE] + stats::rnorm(n = length(invalid_ids), mean = 0, sd = cov_mat)
-      } else {
-        btw_random[invalid_ids, ] <- bmu[invalid_ids, , drop = FALSE] + mvtnorm::rmvnorm(n = length(invalid_ids), mean = rep(0, infos$n_random), sigma = cov_mat)
-      }
+if (length(posAR) > 0) {
 
-      if (sum(abs(btw_random[, posAR, drop = FALSE]) >= 1) > 0){
-        ar_condition = TRUE
-      } else {
-        ar_condition = FALSE
-      }
-      counter = counter + 1
+  invalid_ids <- which(
+    apply(abs(btw_random[, posAR, drop = FALSE]) >= 1, 1, any)
+  )
+
+  while (length(invalid_ids) > 0 && length(invalid_ids) < n_resample) {
+
+    total_invalid_ar <- total_invalid_ar + length(invalid_ids)
+
+    if (n_random == 1) {
+      btw_random[invalid_ids, ] <- bmu[invalid_ids, , drop = FALSE] +
+        stats::rnorm(
+          n = length(invalid_ids),
+          mean = 0,
+          sd = cov_mat
+        )
+    } else {
+      btw_random[invalid_ids, ] <- bmu[invalid_ids, , drop = FALSE] +
+        mvtnorm::rmvnorm(
+          n = length(invalid_ids),
+          mean = rep(0, infos$n_random),
+          sigma = cov_mat
+        )
     }
-    if (counter > 0) {
-      message("Resampled ", total_invalid_ar, " individual AR parameter(s) exceeding |1|.")
-    }
+
+    counter <- counter + 1
+
+    invalid_ids <- which(
+      apply(abs(btw_random[, posAR, drop = FALSE]) >= 1, 1, any)
+    )
+  }
+
+  # Stop if invalid AR effects remain after the maximum number of attempts
+  if (length(invalid_ids) > 0) {
+    stop(
+      paste0(
+        "Sampling was stopped because AR effects with absolute values >= 1 ",
+        "remained after ", n_resample,
+        " resampling attempts. Consider increasing n_resample ",
+        "or lowering the true values of the fixed effects or random effect SD."
+      )
+    )
+  }
+}
+
+if (counter > 0) {
+  message(
+    "Performed ", counter, " resampling attempts. Resampled ",
+    total_invalid_ar, " individual AR parameter(s)."
+  )
+}
 
 
   # now combine fixed effects and random effects
