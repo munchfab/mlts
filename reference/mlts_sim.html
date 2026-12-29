@@ -106,8 +106,12 @@ rows and separate columns for each variable.</p></dd>
 
 
 <dt id="arg-n-resample">n_resample<a class="anchor" aria-label="anchor" href="#arg-n-resample"></a></dt>
-<dd><p>integer. Specify many resamples of absolute individual AR effects greater or equal to 1
-can be drawn. Defaults to zero.</p></dd>
+<dd><p>integer. Maximum number of individuals allowed to have invalid
+autoregressive (AR) effects (i.e., absolute AR effects greater than or
+equal to 1) before resampling is stopped with an error. Resampling is
+performed iteratively for individuals with invalid AR effects until
+all AR effects satisfy the constraint or the number of individuals
+requiring resampling is no longer below this limit. Defaults to 0.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -224,12 +228,12 @@ in the data generation added in the column <code>true.val</code></p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 4 -0.245 0.031 -0.312 -0.246 -0.185   311 1.006      317      296</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 5  0.064 0.031  0.002  0.064  0.119    42 1.062       21       25</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6  0.143 0.048  0.049  0.145  0.235   355 1.022      360      347</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> : 450 / 500 [ 90%]  (Sampling)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> n: 450 / 500 [ 90%]  (Sampling)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Chain 2: Iteration: 500 / 500 [100%]  (Sampling)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Chain 2: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Chain 2:  Elapsed Time: 15.053 seconds (Warm-up)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Chain 2:                34.762 seconds (Sampling)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Chain 2:                49.815 seconds (Total)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Chain 2:  Elapsed Time: 13.067 seconds (Warm-up)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Chain 2:                29.823 seconds (Sampling)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Chain 2:                42.89 seconds (Total)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Chain 2: </span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>

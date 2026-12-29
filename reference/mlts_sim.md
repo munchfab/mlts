@@ -71,8 +71,12 @@ mlts_sim(
 
 - n_resample:
 
-  integer. Specify many resamples of absolute individual AR effects
-  greater or equal to 1 can be drawn. Defaults to zero.
+  integer. Maximum number of individuals allowed to have invalid
+  autoregressive (AR) effects (i.e., absolute AR effects greater than or
+  equal to 1) before resampling is stopped with an error. Resampling is
+  performed iteratively for individuals with invalid AR effects until
+  all AR effects satisfy the constraint or the number of individuals
+  requiring resampling is no longer below this limit. Defaults to 0.
 
 ## Value
 
@@ -192,12 +196,12 @@ head(fit$pop.pars.summary)
 #> 4 -0.245 0.031 -0.312 -0.246 -0.185   311 1.006      317      296
 #> 5  0.064 0.031  0.002  0.064  0.119    42 1.062       21       25
 #> 6  0.143 0.048  0.049  0.145  0.235   355 1.022      360      347
-#> : 450 / 500 [ 90%]  (Sampling)
+#> n: 450 / 500 [ 90%]  (Sampling)
 #> Chain 2: Iteration: 500 / 500 [100%]  (Sampling)
 #> Chain 2: 
-#> Chain 2:  Elapsed Time: 15.053 seconds (Warm-up)
-#> Chain 2:                34.762 seconds (Sampling)
-#> Chain 2:                49.815 seconds (Total)
+#> Chain 2:  Elapsed Time: 13.067 seconds (Warm-up)
+#> Chain 2:                29.823 seconds (Sampling)
+#> Chain 2:                42.89 seconds (Total)
 #> Chain 2: 
 # }
 ```
