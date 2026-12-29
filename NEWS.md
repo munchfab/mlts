@@ -1,4 +1,4 @@
-# mlts (development version)
+# mlts 2.2.0
 
 ### New Features 
 * Added residual DSEM by allowing the inclusion of structural (i.e., same time) directed effects via the `incl_rDSEM_effects` argument in `mlts_model()`. Note that model formulas is not supported for these types of models at this point. 
