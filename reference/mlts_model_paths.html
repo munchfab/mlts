@@ -99,24 +99,13 @@ outcomes.</p></dd>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="co"># build a simple vector-autoregressive mlts model with two time-series variables</span></span></span>
 <span class="r-in"><span><span class="va">var_model</span> <span class="op">&lt;-</span> <span class="fu"><a href="mlts_model.html">mlts_model</a></span><span class="op">(</span>q <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># create a pathmodel from the specified model</span></span></span>
 <span class="r-in"><span><span class="fu">mlts_model_paths</span><span class="op">(</span>model <span class="op">=</span> <span class="va">var_model</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> processing file: pathmodel.rmd</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1/3        </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2/3 [setup]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3/3        </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> output file: pathmodel.knit.md</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> /opt/hostedtoolcache/pandoc/3.8.3/x64/pandoc +RTS -K512m -RTS pathmodel.knit.md --to latex --from markdown+autolink_bare_uris+tex_math_single_backslash --output pathmodel.tex --lua-filter /home/runner/work/_temp/Library/rmarkdown/rmarkdown/lua/pagebreak.lua --lua-filter /home/runner/work/_temp/Library/rmarkdown/rmarkdown/lua/latex-div.lua --embed-resources --standalone --syntax-highlighting tango --pdf-engine pdflatex --variable graphics --lua-filter /home/runner/work/_temp/Library/rmarkdown/rmarkdown/lua/extract-data-uri.lua --include-in-header /tmp/RtmpRs670h/rmarkdown-str230451c2fe4a.html </span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>error in running command</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> ! sh: 1: pdflatex: not found</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> LaTeX failed to compile pathmodel.tex. See https://yihui.org/tinytex/r/#debugging for debugging tips. See pathmodel.log for more info.</span>
-<span class="r-in"><span><span class="co"># }</span></span></span>
+<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

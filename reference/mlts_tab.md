@@ -157,6 +157,9 @@ fit <- mlts_fit(
 #>  Note that obtaining (standardized) estimates by cluster,
 #>     requires settting `monitor_person_pars = TRUE`. However, keeping the default option
 #>     (`monitor_person_pars = FALSE`) can improve sampling times.
+#> Warning: There were 74 divergent transitions after warmup. See
+#> https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+#> to find out why this is a problem and how to eliminate them.
 #> Warning: There were 2 chains where the estimated Bayesian Fraction of Missing Information was low. See
 #> https://mc-stan.org/misc/warnings.html#bfmi-low
 #> Warning: Examine the pairs() plot to diagnose sampling problems
@@ -172,6 +175,37 @@ fit <- mlts_fit(
 
 # prepare the results table
 mlts_tab(fit)
-#> Error in loadNamespace(x): there is no package called ‘MOTE’
+#> [[1]]
+#>        params FE__mean FE__2.5% FE__97.5% RE__mean RE__2.5% RE__97.5%
+#> 1 ln.sigma2_1    -0.20    -0.28     -0.10     0.15     0.02      0.28
+#> 2 ln.sigma2_2    -0.30    -0.41     -0.19     0.28     0.13      0.41
+#> 3        mu_1     0.81     0.48      1.06     1.02     0.85      1.24
+#> 4        mu_2     0.30    -0.02      0.67     1.32     1.07      1.57
+#> 5   phi(1)_11     0.36     0.29      0.42     0.09     0.01      0.19
+#> 6   phi(1)_12    -0.09    -0.20     -0.01     0.24     0.12      0.33
+#> 7   phi(1)_21     0.05    -0.03      0.12     0.18      0.1      0.29
+#> 8   phi(1)_22     0.13     0.06      0.22      0.2      0.1      0.28
+#> 9   r.zeta_12    -0.13    -0.20     -0.08                            
+#>   RE COR__mu_1 RE COR__mu_2 RE COR__phi(1)_11 RE COR__phi(1)_12
+#> 1          .08          .00               .12               .24
+#> 2          .32          .00               .03               .00
+#> 3            -  [-.39, .17]       [-.59, .51]       [-.08, .55]
+#> 4         -.08            -       [-.64, .43]       [-.27, .41]
+#> 5          .04         -.05                 -       [-.62, .58]
+#> 6          .24          .03               .04                 -
+#> 7         -.10          .10               .17              -.25
+#> 8         -.14         -.42               .12               .15
+#> 9                                                              
+#>   RE COR__phi(1)_21 RE COR__phi(1)_22 RE COR__ln.sigma2_1 RE COR__ln.sigma2_2
+#> 1               .08               .33                   -         [-.64, .48]
+#> 2              -.29              -.14                -.11                   -
+#> 3       [-.44, .31]       [-.46, .26]         [-.48, .59]         [-.11, .61]
+#> 4       [-.24, .47]      [-.70, -.11]         [-.50, .43]         [-.37, .32]
+#> 5       [-.39, .64]       [-.49, .73]         [-.45, .74]         [-.66, .52]
+#> 6       [-.68, .17]       [-.35, .53]         [-.44, .73]         [-.44, .46]
+#> 7                 -       [-.23, .70]         [-.56, .58]         [-.69, .23]
+#> 8               .29                 -         [-.37, .76]         [-.59, .34]
+#> 9                                                                            
+#> 
 # }
 ```

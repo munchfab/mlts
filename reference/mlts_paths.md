@@ -118,8 +118,13 @@ mlts_paths(
 
 - cex_loads:
 
+  Numeric value specifying the scaling of text of loading parameters.
+  Defaults to 0.8.
+
+- cex_title:
+
   Numeric value specifying the font size of section titles. Defaults to
-  0.8.
+  1.
 
 - title_labs:
 
@@ -234,6 +239,17 @@ mlts_paths(
   Numeric value specifying the x-axis offset loading parameter labels.
   Defaults to 1.25.
 
+- rdsem_resid_offset:
+
+  Numeric values to control the horizontal and vertical space between
+  latent residual factors in the within part of the path model. Defaults
+  to c(-0.5, 0.5).
+
+- w_x_offset:
+
+  Numeric value specifying the horizontal width of the within-level
+  part. Defaults to 0.
+
 - ...:
 
   Additional arguments passed to internal plotting functions.
@@ -264,12 +280,11 @@ adjusts the visualization.
 ## Examples
 
 ``` r
-# \donttest{
+if (FALSE) { # \dontrun{
 # A two-level second-order autoregressive model
 model <- mlts_model(q = 1, max_lag = 2)
 
 # Plot the paths
 mlts_paths(model)
-
-# }
+} # }
 ```

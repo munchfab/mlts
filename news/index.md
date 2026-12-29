@@ -1,26 +1,61 @@
 # Changelog
 
-### mlts (development version)
+## mlts (development version)
 
-#### New Features 
-* Added residual DSEM by allowing the inclusion of structural (i.e., same time) directed effects via the `incl_rDSEM_effects` argument in `mlts_model()`. Note that model formulas is not supported for these types of models at this point. 
-* New flexibility for the specification of the (joint) distribution of random effects via the `ranef_str`- and `ranef_iid`-arguments in `mlts_model()`, allowing all or specific random effects to be treated as independently normally distributed or to specify two separate blocks of multivariate normally distributed random effects.    
-* Obtain estimates for the reliability of individual-specific parameter estimates of a fitted model via `mlts_rel()`.
-* Request descriptive statistics of time series variables (by cluster) via `describe_ts()`.
-* Bivariate association of time series variables on the between- as well as within-level (e.g., for latent factor models) can be requested via `mlts_cor_ts()`.
-* Obtain predicted values of a fitted model (`mlts_predict()`) as well as residuals (`mlts_residuals()`). Currently restricted to manifest models.  
-* Create a summary table of fixed effects, random effects, and random effect correlations via `mlts_tab()`. 
+#### New Features
+
+- Added residual DSEM by allowing the inclusion of structural (i.e.,
+  same time) directed effects via the `incl_rDSEM_effects` argument in
+  [`mlts_model()`](https://munchfab.github.io/mlts/reference/mlts_model.md).
+  Note that model formulas is not supported for these types of models at
+  this point.
+- New flexibility for the specification of the (joint) distribution of
+  random effects via the `ranef_str`- and `ranef_iid`-arguments in
+  [`mlts_model()`](https://munchfab.github.io/mlts/reference/mlts_model.md),
+  allowing all or specific random effects to be treated as independently
+  normally distributed or to specify two separate blocks of multivariate
+  normally distributed random effects.  
+- Obtain estimates for the reliability of individual-specific parameter
+  estimates of a fitted model via
+  [`mlts_rel()`](https://munchfab.github.io/mlts/reference/mlts_rel.md).
+- Request descriptive statistics of time series variables (by cluster)
+  via
+  [`describe_ts()`](https://munchfab.github.io/mlts/reference/describe_ts.md).
+- Bivariate association of time series variables on the between- as well
+  as within-level (e.g., for latent factor models) can be requested via
+  [`mlts_cor_ts()`](https://munchfab.github.io/mlts/reference/mlts_cor_ts.md).
+- Obtain predicted values of a fitted model
+  ([`mlts_predict()`](https://munchfab.github.io/mlts/reference/mlts_predict.md))
+  as well as residuals
+  ([`mlts_residuals()`](https://munchfab.github.io/mlts/reference/mlts_residuals.md)).
+  Currently restricted to manifest models.  
+- Create a summary table of fixed effects, random effects, and random
+  effect correlations via
+  [`mlts_tab()`](https://munchfab.github.io/mlts/reference/mlts_tab.md).
 
 #### Changes
-* Added the new `incl_CL_effects`-argument to `mlts_model()` to ease the specification (or exclusion) of cross-lagged effects in multivariate models.  
-* `mlts_sim()` no longer breaks whenever a single individual AR-effects > 1 was sampled. Instead, such values will be resampled (up to 100 attempts) and a message printed to the console with the number of times values had to be resampled.       
-* Option of opting out of the within-cluster variance checks by setting `check_within_variance = F` in `mlts_fit()`.
-* Further, more informative checks and error warnings upon model estimation (e.g., no `NA`-values on `id`-variables). 
-* Additional arguments for `mlts_paths()`. 
+
+- Added the new `incl_CL_effects`-argument to
+  [`mlts_model()`](https://munchfab.github.io/mlts/reference/mlts_model.md)
+  to ease the specification (or exclusion) of cross-lagged effects in
+  multivariate models.  
+- [`mlts_sim()`](https://munchfab.github.io/mlts/reference/mlts_sim.md)
+  no longer breaks whenever a single individual AR-effects \> 1 was
+  sampled. Instead, such values will be resampled (up to 100 attempts)
+  and a message printed to the console with the number of times values
+  had to be resampled.  
+- Option of opting out of the within-cluster variance checks by setting
+  `check_within_variance = F` in
+  [`mlts_fit()`](https://munchfab.github.io/mlts/reference/mlts_fit.md).
+- Further, more informative checks and error warnings upon model
+  estimation (e.g., no `NA`-values on `id`-variables).
+- Additional arguments for
+  [`mlts_paths()`](https://munchfab.github.io/mlts/reference/mlts_paths.md).
 
 #### Bug Fixes
-* Corrected issue concerning the preprocessing of data for right-censored models.
 
+- Corrected issue concerning the preprocessing of data for
+  right-censored models.
 
 ### mlts 2.0.1
 

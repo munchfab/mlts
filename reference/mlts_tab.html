@@ -206,6 +206,9 @@ identifier is included in the output.</p>
 <span class="r-msg co"><span class="r-pr">#&gt;</span>  Note that obtaining (standardized) estimates by cluster,</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span>     requires settting `monitor_person_pars = TRUE`. However, keeping the default option</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span>     (`monitor_person_pars = FALSE`) can improve sampling times.</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>There were 74 divergent transitions after warmup. See</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> to find out why this is a problem and how to eliminate them.</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>There were 2 chains where the estimated Bayesian Fraction of Missing Information was low. See</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> https://mc-stan.org/misc/warnings.html#bfmi-low</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Examine the pairs() plot to diagnose sampling problems</span>
@@ -221,7 +224,38 @@ identifier is included in the output.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># prepare the results table</span></span></span>
 <span class="r-in"><span><span class="fu">mlts_tab</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in loadNamespace(x):</span> there is no package called ‘MOTE’</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [[1]]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        params FE__mean FE__2.5% FE__97.5% RE__mean RE__2.5% RE__97.5%</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 ln.sigma2_1    -0.20    -0.28     -0.10     0.15     0.02      0.28</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 ln.sigma2_2    -0.30    -0.41     -0.19     0.28     0.13      0.41</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3        mu_1     0.81     0.48      1.06     1.02     0.85      1.24</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4        mu_2     0.30    -0.02      0.67     1.32     1.07      1.57</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5   phi(1)_11     0.36     0.29      0.42     0.09     0.01      0.19</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6   phi(1)_12    -0.09    -0.20     -0.01     0.24     0.12      0.33</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7   phi(1)_21     0.05    -0.03      0.12     0.18      0.1      0.29</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8   phi(1)_22     0.13     0.06      0.22      0.2      0.1      0.28</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9   r.zeta_12    -0.13    -0.20     -0.08                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   RE COR__mu_1 RE COR__mu_2 RE COR__phi(1)_11 RE COR__phi(1)_12</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1          .08          .00               .12               .24</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2          .32          .00               .03               .00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3            -  [-.39, .17]       [-.59, .51]       [-.08, .55]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4         -.08            -       [-.64, .43]       [-.27, .41]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5          .04         -.05                 -       [-.62, .58]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6          .24          .03               .04                 -</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7         -.10          .10               .17              -.25</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8         -.14         -.42               .12               .15</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9                                                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   RE COR__phi(1)_21 RE COR__phi(1)_22 RE COR__ln.sigma2_1 RE COR__ln.sigma2_2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1               .08               .33                   -         [-.64, .48]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2              -.29              -.14                -.11                   -</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3       [-.44, .31]       [-.46, .26]         [-.48, .59]         [-.11, .61]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4       [-.24, .47]      [-.70, -.11]         [-.50, .43]         [-.37, .32]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5       [-.39, .64]       [-.49, .73]         [-.45, .74]         [-.66, .52]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6       [-.68, .17]       [-.35, .53]         [-.44, .73]         [-.44, .46]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7                 -       [-.23, .70]         [-.56, .58]         [-.69, .23]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8               .29                 -         [-.37, .76]         [-.59, .34]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9                                                                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

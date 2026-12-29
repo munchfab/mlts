@@ -50,7 +50,8 @@
 <span>  seed <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  seed.true <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  btw.var.sds <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  exogenous <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  exogenous <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  n_resample <span class="op">=</span> <span class="fl">0</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -102,6 +103,11 @@ variable(s) will be set to 0 per default.</p></dd>
 <dt id="arg-exogenous">exogenous<a class="anchor" aria-label="anchor" href="#arg-exogenous"></a></dt>
 <dd><p>Matrix of numeric values of exogenous variables with <code>N</code>*(<code>TP</code>+<code>burn.in</code>)
 rows and separate columns for each variable.</p></dd>
+
+
+<dt id="arg-n-resample">n_resample<a class="anchor" aria-label="anchor" href="#arg-n-resample"></a></dt>
+<dd><p>integer. Specify many resamples of absolute individual AR effects greater or equal to 1
+can be drawn. Defaults to zero.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -181,7 +187,7 @@ in the data generation added in the column <code>true.val</code></p></dd>
 <span class="r-msg co"><span class="r-pr">#&gt;</span>  Note that obtaining (standardized) estimates by cluster,</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span>     requires settting `monitor_person_pars = TRUE`. However, keeping the default option</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span>     (`monitor_person_pars = FALSE`) can improve sampling times.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>There were 2 divergent transitions after warmup. See</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>There were 24 divergent transitions after warmup. See</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> to find out why this is a problem and how to eliminate them.</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Examine the pairs() plot to diagnose sampling problems</span>
@@ -212,19 +218,19 @@ in the data generation added in the column <code>true.val</code></p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 5        1         mvn     normal              0           2      5     0.05</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6        1         mvn     normal              0           2      6     0.15</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     mean    sd   2.5%    50%  97.5% n_eff  Rhat Bulk_ESS Tail_ESS</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.717 0.114  0.462  0.717  0.937   364 1.004      377      325</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.489 0.221  0.075  0.484  0.935   617 1.005      651      346</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  0.182 0.034  0.112  0.182  0.246   274 1.005      272      299</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -0.242 0.034 -0.312 -0.243 -0.176   182 1.023      185      224</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  0.066 0.033 -0.002  0.066  0.130   149 1.008      156      270</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  0.145 0.044  0.062  0.145  0.232   433 1.002      453      367</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.702 0.111  0.473  0.704  0.916   418 1.014      455      385</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.488 0.205  0.116  0.473  0.893   319 1.029      357      219</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  0.178 0.037  0.117  0.175  0.252   207 1.005      237      375</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -0.245 0.031 -0.312 -0.246 -0.185   311 1.006      317      296</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  0.064 0.031  0.002  0.064  0.119    42 1.062       21       25</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  0.143 0.048  0.049  0.145  0.235   355 1.022      360      347</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> : 450 / 500 [ 90%]  (Sampling)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Chain 1: Iteration: 500 / 500 [100%]  (Sampling)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Chain 1: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Chain 1:  Elapsed Time: 12.603 seconds (Warm-up)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Chain 1:                6.786 seconds (Sampling)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Chain 1:                19.389 seconds (Total)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Chain 1: </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Chain 2: Iteration: 500 / 500 [100%]  (Sampling)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Chain 2: </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Chain 2:  Elapsed Time: 15.053 seconds (Warm-up)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Chain 2:                34.762 seconds (Sampling)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Chain 2:                49.815 seconds (Total)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Chain 2: </span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

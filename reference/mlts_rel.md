@@ -96,7 +96,7 @@ parameters rather than observed variables.
 The `"RMU"` implementation is described in: Bignardi, G., Kievit, R. A.,
 & Bürkner, P.C. (2025), *A general method for estimating reliability
 using Bayesian Measurement Uncertainty*, PsyArXiv.
-<https://osf.io/preprints/psyarxiv/h54k8_v1>
+https://osf.io/preprints/psyarxiv/h54k8_v1
 
 ## Examples
 

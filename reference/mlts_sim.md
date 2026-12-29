@@ -15,7 +15,8 @@ mlts_sim(
   seed = NULL,
   seed.true = 1,
   btw.var.sds = NULL,
-  exogenous = NULL
+  exogenous = NULL,
+  n_resample = 0
 )
 ```
 
@@ -67,6 +68,11 @@ mlts_sim(
 
   Matrix of numeric values of exogenous variables with
   `N`\*(`TP`+`burn.in`) rows and separate columns for each variable.
+
+- n_resample:
+
+  integer. Specify many resamples of absolute individual AR effects
+  greater or equal to 1 can be drawn. Defaults to zero.
 
 ## Value
 
@@ -149,7 +155,7 @@ fit <- mlts_fit(
 #>  Note that obtaining (standardized) estimates by cluster,
 #>     requires settting `monitor_person_pars = TRUE`. However, keeping the default option
 #>     (`monitor_person_pars = FALSE`) can improve sampling times.
-#> Warning: There were 2 divergent transitions after warmup. See
+#> Warning: There were 24 divergent transitions after warmup. See
 #> https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
 #> to find out why this is a problem and how to eliminate them.
 #> Warning: Examine the pairs() plot to diagnose sampling problems
@@ -180,18 +186,18 @@ head(fit$pop.pars.summary)
 #> 5        1         mvn     normal              0           2      5     0.05
 #> 6        1         mvn     normal              0           2      6     0.15
 #>     mean    sd   2.5%    50%  97.5% n_eff  Rhat Bulk_ESS Tail_ESS
-#> 1  0.717 0.114  0.462  0.717  0.937   364 1.004      377      325
-#> 2  0.489 0.221  0.075  0.484  0.935   617 1.005      651      346
-#> 3  0.182 0.034  0.112  0.182  0.246   274 1.005      272      299
-#> 4 -0.242 0.034 -0.312 -0.243 -0.176   182 1.023      185      224
-#> 5  0.066 0.033 -0.002  0.066  0.130   149 1.008      156      270
-#> 6  0.145 0.044  0.062  0.145  0.232   433 1.002      453      367
+#> 1  0.702 0.111  0.473  0.704  0.916   418 1.014      455      385
+#> 2  0.488 0.205  0.116  0.473  0.893   319 1.029      357      219
+#> 3  0.178 0.037  0.117  0.175  0.252   207 1.005      237      375
+#> 4 -0.245 0.031 -0.312 -0.246 -0.185   311 1.006      317      296
+#> 5  0.064 0.031  0.002  0.064  0.119    42 1.062       21       25
+#> 6  0.143 0.048  0.049  0.145  0.235   355 1.022      360      347
 #> : 450 / 500 [ 90%]  (Sampling)
-#> Chain 1: Iteration: 500 / 500 [100%]  (Sampling)
-#> Chain 1: 
-#> Chain 1:  Elapsed Time: 12.603 seconds (Warm-up)
-#> Chain 1:                6.786 seconds (Sampling)
-#> Chain 1:                19.389 seconds (Total)
-#> Chain 1: 
+#> Chain 2: Iteration: 500 / 500 [100%]  (Sampling)
+#> Chain 2: 
+#> Chain 2:  Elapsed Time: 15.053 seconds (Warm-up)
+#> Chain 2:                34.762 seconds (Sampling)
+#> Chain 2:                49.815 seconds (Total)
+#> Chain 2: 
 # }
 ```
