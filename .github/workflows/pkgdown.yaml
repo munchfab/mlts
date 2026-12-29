@@ -36,11 +36,6 @@ jobs:
           extra-packages: any::pkgdown, any::quarto, local::.
           needs: website
 
-    - uses: r-lib/actions/setup-r-dependencies@v2
-        with:
-          extra-packages: any::pkgdown, any::quarto, local::.
-          needs: website
-
       - name: Install older RcppEigen
         run: |
           remotes::install_version(
