@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">MLTS</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.1.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,9 +34,9 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="mlts-development-version">mlts (development version)<a class="anchor" aria-label="anchor" href="#mlts-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="2.2.0" id="mlts-220">mlts 2.2.0<a class="anchor" aria-label="anchor" href="#mlts-220"></a></h2>
 <div class="section level4">
-<h4 id="new-features-development-version">New Features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h4>
+<h4 id="new-features-2-2-0">New Features<a class="anchor" aria-label="anchor" href="#new-features-2-2-0"></a></h4>
 <ul><li>Added residual DSEM by allowing the inclusion of structural (i.e., same time) directed effects via the <code>incl_rDSEM_effects</code> argument in <code><a href="../reference/mlts_model.html">mlts_model()</a></code>. Note that model formulas is not supported for these types of models at this point.</li>
 <li>New flexibility for the specification of the (joint) distribution of random effects via the <code>ranef_str</code>- and <code>ranef_iid</code>-arguments in <code><a href="../reference/mlts_model.html">mlts_model()</a></code>, allowing all or specific random effects to be treated as independently normally distributed or to specify two separate blocks of multivariate normally distributed random effects.<br></li>
 <li>Obtain estimates for the reliability of individual-specific parameter estimates of a fitted model via <code><a href="../reference/mlts_rel.html">mlts_rel()</a></code>.</li>
@@ -46,7 +46,7 @@
 <li>Create a summary table of fixed effects, random effects, and random effect correlations via <code><a href="../reference/mlts_tab.html">mlts_tab()</a></code>.</li>
 </ul></div>
 <div class="section level4">
-<h4 id="changes-development-version">Changes<a class="anchor" aria-label="anchor" href="#changes-development-version"></a></h4>
+<h4 id="changes-2-2-0">Changes<a class="anchor" aria-label="anchor" href="#changes-2-2-0"></a></h4>
 <ul><li>Added the new <code>incl_CL_effects</code>-argument to <code><a href="../reference/mlts_model.html">mlts_model()</a></code> to ease the specification (or exclusion) of cross-lagged effects in multivariate models.<br></li>
 <li>
 <code><a href="../reference/mlts_sim.html">mlts_sim()</a></code> no longer breaks whenever a single individual AR-effects &gt; 1 was sampled. Instead, such values will be resampled (up to 100 attempts) and a message printed to the console with the number of times values had to be resampled.<br></li>
@@ -55,13 +55,13 @@
 <li>Additional arguments for <code><a href="../reference/mlts_paths.html">mlts_paths()</a></code>.</li>
 </ul></div>
 <div class="section level4">
-<h4 id="bug-fixes-development-version">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h4>
+<h4 id="bug-fixes-2-2-0">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-2-2-0"></a></h4>
 <ul><li>Corrected issue concerning the preprocessing of data for right-censored models.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="mlts-development-version-1">mlts 2.0.1<a class="anchor" aria-label="anchor" href="#mlts-development-version-1"></a></h3>
+<h3 id="mlts-2-2-0">mlts 2.0.1<a class="anchor" aria-label="anchor" href="#mlts-2-2-0"></a></h3>
 <div class="section level4">
-<h4 id="bug-fixes-development-version-1">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version-1"></a></h4>
+<h4 id="bug-fixes-2-2-0-1">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-2-2-0-1"></a></h4>
 <ul><li>Selection of true values for data generation in <code><a href="../reference/mlts_sim.html">mlts_sim()</a></code> was spurious for residual SDs of outcome variables. Now set to 0.5.</li>
 <li>Between-level standardization using <code><a href="../reference/mlts_standardized.html">mlts_standardized()</a></code> failed for models with multiple time-invariant covariates.</li>
 <li>
@@ -69,9 +69,9 @@
 </ul></div>
 </div>
 <div class="section level3">
-<h3 id="mlts-development-version-2">mlts 2.0.0<a class="anchor" aria-label="anchor" href="#mlts-development-version-2"></a></h3>
+<h3 id="mlts-2-2-0-1">mlts 2.0.0<a class="anchor" aria-label="anchor" href="#mlts-2-2-0-1"></a></h3>
 <div class="section level4">
-<h4 id="new-features-development-version-1">New Features<a class="anchor" aria-label="anchor" href="#new-features-development-version-1"></a></h4>
+<h4 id="new-features-2-2-0-1">New Features<a class="anchor" aria-label="anchor" href="#new-features-2-2-0-1"></a></h4>
 <ul><li>Deprecated <code><a href="../reference/mlts_model_paths.html">mlts_model_paths()</a></code> and replaced with <code><a href="../reference/mlts_paths.html">mlts_paths()</a></code>.<br></li>
 <li>Inclusion of non-lagged (i.e., same time) directed effects via the <code>incl_t0_effects</code> argument in <code><a href="../reference/mlts_model.html">mlts_model()</a></code>. Note that model formulas is not supported for these types of models at this point.</li>
 <li>Inclusion of interaction effects on the dynamic within-level via the <code>incl_interaction_effects</code> argument in <code><a href="../reference/mlts_model.html">mlts_model()</a></code>. Note that obtaining model formulas is not supported for these types of models at this point.</li>
@@ -89,7 +89,7 @@
 <code><a href="../reference/mlts_fit.html">mlts_fit()</a></code> now runs a small check to ensure that observed grand-means of <code>ts</code>-variables match prior distributions of the respective fixed effects. For multiple-indicator models a simple message is printed if any mean values fall outside the range of -10 to 10.</li>
 </ul></div>
 <div class="section level4">
-<h4 id="changes-development-version-1">Changes<a class="anchor" aria-label="anchor" href="#changes-development-version-1"></a></h4>
+<h4 id="changes-2-2-0-1">Changes<a class="anchor" aria-label="anchor" href="#changes-2-2-0-1"></a></h4>
 <ul><li>Shortened column names in <code>summary</code> output</li>
 <li>Reordered sections in <code>summary</code> output</li>
 <li>Redundant constraint removed from re-transformed (i.e., exponentiated) individual variances in stan models</li>
@@ -98,7 +98,7 @@
 </ul></div>
 </div>
 <div class="section level3">
-<h3 id="mlts-development-version-3">mlts 1.0.0<a class="anchor" aria-label="anchor" href="#mlts-development-version-3"></a></h3>
+<h3 id="mlts-2-2-0-2">mlts 1.0.0<a class="anchor" aria-label="anchor" href="#mlts-2-2-0-2"></a></h3>
 <ul><li>Initial CRAN submission.</li>
 </ul></div>
 </div>

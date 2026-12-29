@@ -196,12 +196,12 @@ head(fit$pop.pars.summary)
 #> 4 -0.245 0.031 -0.312 -0.246 -0.185   311 1.006      317      296
 #> 5  0.064 0.031  0.002  0.064  0.119    42 1.062       21       25
 #> 6  0.143 0.048  0.049  0.145  0.235   355 1.022      360      347
-#> n: 450 / 500 [ 90%]  (Sampling)
+#>  450 / 500 [ 90%]  (Sampling)
 #> Chain 2: Iteration: 500 / 500 [100%]  (Sampling)
 #> Chain 2: 
-#> Chain 2:  Elapsed Time: 13.067 seconds (Warm-up)
-#> Chain 2:                29.823 seconds (Sampling)
-#> Chain 2:                42.89 seconds (Total)
+#> Chain 2:  Elapsed Time: 9.209 seconds (Warm-up)
+#> Chain 2:                21.076 seconds (Sampling)
+#> Chain 2:                30.285 seconds (Total)
 #> Chain 2: 
 # }
 ```

@@ -1,6 +1,6 @@
 # Changelog
 
-## mlts (development version)
+## mlts 2.2.0
 
 #### New Features
 
