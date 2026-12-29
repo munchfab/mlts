@@ -33,7 +33,11 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::pkgdown, any::quarto, local::.
+          extra-packages: |
+            any::pkgdown
+            any::quarto
+            local::.
+            url::https://cran.r-project.org/src/contrib/Archive/RcppEigen/RcppEigen_0.3.4.0.2.tar.gz
           needs: website
 
       - name: Build site
